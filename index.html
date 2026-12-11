@@ -66,7 +66,7 @@ async function refresh(which){
    if(data.status!=='ok'||!Array.isArray(data.items))throw Error('Feed unavailable');
    const rows=[];
    for(const item of data.items.slice(0,10)){const href=ynetHref(item.link);if(!href||typeof item.title!=='string'||!item.title.trim())continue;
-    const li=document.createElement('li'),a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';const headline=document.createElement('span'), openLabel=document.createElement('span');headline.className='headline-text';headline.textContent=item.title;openLabel.className='article-label';openLabel.textContent='לכתבה';a.append(headline,openLabel);li.append(a);
+    const li=document.createElement('li'),a=document.createElement('a');a.href=href;a.target='_self';const headline=document.createElement('span'), openLabel=document.createElement('span');headline.className='headline-text';headline.textContent=item.title;openLabel.className='article-label';openLabel.textContent='לכתבה';a.append(headline,openLabel);li.append(a);
     if(item.pubDate){const t=new Date(String(item.pubDate).replace(' ','T')+(String(item.pubDate).endsWith('Z')?'':'Z'));if(!isNaN(+t)){const when=document.createElement('time');when.dateTime=t.toISOString();when.textContent=date.format(t);li.append(when);}}
     rows.push(li);
    }
