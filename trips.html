@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="טיולים בחיפה ובכרמל, עם קישורים למידע ולמבזקים רשמיים"><title>טיולים בחיפה ובכרמל</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101d22;color:#fff;font:1.05rem/1.65 system-ui,Arial,sans-serif}a{color:#cef5cb;text-underline-offset:.24em}a:focus-visible{outline:3px solid #f2e297;outline-offset:.25em}.wrap{width:min(90%,67rem);margin-inline:auto}.top{padding-block:1.25rem;border-bottom:1px solid #405452}.top nav{display:flex;gap:1rem;flex-wrap:wrap}.mast{position:relative;padding:clamp(2.6rem,7vw,5.5rem) 0 2rem}.mast small{color:#cef5cb;font-weight:750}.mast h1{font-size:clamp(2.7rem,8vw,5.8rem);line-height:1.03;letter-spacing:-.06em;margin:.15em 0 .28em;text-wrap:balance}.mast p,.card p,.source{color:#d1e3de}.mast p{max-width:52ch;margin:.5rem 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card,.notice{padding:1.2rem;border:1px solid #405452;border-radius:1rem;background:#162b30}.card{display:flex;flex-direction:column;gap:.4rem}.card small{color:#bfe2be;font-weight:650}.card h3,.notice h2{margin:.1em 0;font-size:1.4rem}.card p{margin:.15rem 0 .35rem}.card a{margin-top:auto;width:fit-content}.notice{margin-block:2rem;padding:1.4rem}.notice ul{padding:0;list-style:none}.notice li{border-top:1px solid #405452;padding:.65rem 0}.note{color:#bfd2cb}.list{padding-bottom:1rem}.footer{padding-bottom:2rem}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style></head><body><header class="top"><nav class="wrap" aria-label="ניווט"><a href="index.html">דף הבית</a><a href="trips.html" aria-current="page">טיולים</a><a href="#alerts">מבזקי הרשות</a></nav></header>
+<main class="wrap"><section class="mast"><small>מדריך קצר לצפון</small><h1>טיולים בחיפה ובכרמל</h1><p>שלוש נקודות פתיחה: בעלי חיים, מערות או פיקניק בצל. לכל מקום יש דף רשמי עם פרטי הביקור.</p></section>
+<section class="list" aria-labelledby="picks"><h2 id="picks">מה בא לכם לראות?</h2><div class="grid">
+<article class="card"><small>בעלי חיים · הכרמל</small><h3>חי־בר כרמל</h3><p>אפשר להכיר את היחמור הפרסי וללמוד על השבת בעלי חיים לטבע. פרטי השבילים המונגשים מופיעים בדף הרשמי.</p><a href="https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%97%D7%99-%D7%91%D7%A8-%D7%91%D7%9B%D7%A8%D7%9E%D7%9C/">מידע לביקור בחי־בר</a></article>
+<article class="card"><small>מערות · חוף הכרמל</small><h3>נחל המערות</h3><p>מערות פרהיסטוריות ואתר מורשת עולמית. שביל האדם הקדמון כולל עלייה במדרגות; ליד מרכז המבקרים יש גם דגמים ושלטי הסבר.</p><a href="https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A0%D7%97%D7%9C-%D7%94%D7%9E%D7%A2%D7%A8%D7%95%D7%AA/">מידע לביקור בנחל המערות</a></article>
+<article class="card"><small>פיקניק · פארק הכרמל</small><h3>חניון נחל אורן</h3><p>אפשרות לעצירה בצל בלי לתכנן מסלול ארוך. לפי הרשות, החניון כולל חניה ופינות פיקניק מונגשות.</p><a href="https://www.parks.org.il/new/accessibility/">מידע רשמי על נגישות</a></article>
+</div></section>
+<section class="notice" id="alerts"><h2>עדכונים לפני שיוצאים</h2><p>המבזקים מגיעים מרשות הטבע והגנים ועשויים להתייחס לכל הארץ. רשימת ההמלצות אינה אישור שהמסלול פתוח היום.</p><p id="feed-status" role="status" class="note">טוען מבזקים…</p><ul id="alerts-list"></ul><a href="https://www.parks.org.il/category/newsflash">לכל המבזקים וסגירות המסלולים</a></section></main>
+<footer class="wrap footer"><p class="source">מקור ההמלצות והמבזקים: רשות הטבע והגנים.</p></footer>
+<script>
+const rss='https://www.parks.org.il/category/newsflash/feed/';
+const output=document.querySelector('#alerts-list'), state=document.querySelector('#feed-status');
+async function refreshAlerts(){
+ try{
+  const response=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error('no feed');
+  const data=await response.json();
+  if(data.status!=='ok'||!Array.isArray(data.items))throw Error('no items');
+  const rows=[];
+  for(const item of data.items){
+   let url;
+   try{url=new URL(item.link)}catch{continue}
+   if(!['www.parks.org.il','parks.org.il'].includes(url.hostname)||!['http:','https:'].includes(url.protocol)||!item.title?.trim())continue;
+   url.protocol='https:';
+   const li=document.createElement('li'), link=document.createElement('a');link.href=url.href;link.textContent=item.title;li.append(link);rows.push(li);
+   if(rows.length===5)break;
+  }
+  if(!rows.length)throw Error('empty feed');
+  output.replaceChildren(...rows);state.textContent='המבזקים האחרונים שהתקבלו מהפיד הרשמי:';
+ }catch{state.textContent='לא ניתן לטעון את המבזקים כרגע. בדקו בקישור הרשמי לפני היציאה.';}
+}
+refreshAlerts();setInterval(()=>{if(!document.hidden)refreshAlerts()},300000);
+</script></body></html>
