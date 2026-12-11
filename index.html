@@ -13,12 +13,13 @@ body.home{--rail:15rem;--gutter:clamp(1.35rem,4vw,4.5rem)}.home-head{display:fle
 
 .site-helper{margin:0 0 1.2rem;border:1px solid var(--line);border-radius:var(--round);background:var(--white)}.site-helper summary{font-size:1.18rem;font-weight:820;cursor:pointer;padding:1rem 1.2rem;min-height:48px;color:var(--forest)}.site-helper summary:focus-visible{outline:3px solid #cb7a33;outline-offset:3px;border-radius:var(--round)}.site-helper[open] summary{border-bottom:1px solid var(--line)}.helper-body{padding:1rem 1.2rem 1.2rem}
 .site-chat{scroll-margin-top:1rem}.site-chat h2{font-size:1.4rem;margin-block:.2rem .7rem}.chat-log{display:flex;flex-direction:column;gap:.65rem;overflow:auto;max-height:20rem;min-height:5rem;padding:.65rem;background:#f3f5ed;border-radius:.8rem}.chat-message{align-self:flex-start;max-width:92%;padding:.55rem .85rem;background:#fff;border:1px solid var(--line);border-radius:.8rem;overflow-wrap:anywhere}.chat-message p{color:inherit}.chat-message a{color:#215740;font-weight:700}.chat-message ul{margin:.35rem 0;padding-inline-start:1.25rem}.chat-user{align-self:flex-end;background:var(--forest);color:white;border-color:var(--forest)}.chat-compose{display:flex;gap:.5rem;margin-top:.65rem}.chat-compose input{flex:1;min-width:0;font:inherit;border:1px solid #a4b2a3;border-radius:.6rem;padding:.5rem .65rem;color:var(--ink);background:#fff}.chat-compose button{background:var(--forest);color:white;border:0;border-radius:.6rem;padding:.5rem .8rem}.chat-compose input:focus-visible{outline:3px solid #cb7a33;outline-offset:2px}.chat-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.site-chat{background:#fffdf6;border:1px solid #d7e4d9;box-shadow:0 12px 30px #18332914;overflow:hidden}.site-chat .helper-body{padding:clamp(.8rem,3vw,1.35rem)}.chat-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}.chat-head h2{margin:0;font-size:clamp(1.05rem,3.4vw,1.4rem)}.chat-head p{font-size:.8rem}.chat-head span{display:grid;place-items:center;flex:none;width:2.55rem;height:2.55rem;border-radius:.8rem;background:#204c3a;color:#e8ffe9}.chat-head button{margin-inline-start:auto}.chat-head button,.chat-ai button,.chat-suggestions button{border-radius:.7rem;border:1px solid #bed1c2;background:#eef6ed;color:#204c3a;padding:.35rem .6rem;font-size:.8rem}.chat-ai{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem;font-size:.8rem}.chat-ai button[aria-pressed=true]{background:#204c3a;color:white}.chat-ai progress{width:100%;accent-color:#204c3a}.chat-log{background:linear-gradient(150deg,#edf4ec,#f5f4eb);max-height:23rem;min-height:7rem}.chat-message{white-space:pre-wrap}.chat-suggestions{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}.chat-suggestions button{background:#fffdf6}.chat-compose button:disabled{opacity:.55;cursor:wait}
 </style></head><body class="home" id="top">
 <header class="home-head"><a href="#top" class="brand">שלום</a><button type="button" class="nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">תפריט</button></header>
 <aside id="sidebar" class="sidebar" data-closed><strong>שלום</strong><nav aria-label="ניווט ראשי"><a href="#top" aria-current="page">דף הבית</a><a href="#news">חדשות</a><a href="#weather">מזג אוויר</a><a href="trips.html">טיולים</a><a href="#about">על האתר</a></nav></aside><main><section class="hero" aria-labelledby="welcome"><div><span class="tag">מכל הלב</span><h1 id="welcome">חדשות של המדינה</h1><p>רציתי להגיד לך את זה בצורה שתישאר.</p><a href="https://wa.me/?text=https%3A%2F%2Fdane7643.github.io%2Fshalom%2F" class="share-whatsapp"><svg aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.6-.75L4 21l1.45-4.65a8.5 8.5 0 1 1 15.55-4.85z"/><path d="M8.5 9.5h.1m3.9 0h.1m3.9 0h.1M8.5 13.5h8" stroke-linecap="round"/></svg>שיתוף ב־WhatsApp</a></div>
-<div class="art"><svg role="img" aria-label="זר פרחים ורודים עטוף בנייר" viewBox="0 0 360 260" fill="none"><defs><linearGradient id="paper" x1="95" y1="135" x2="260" y2="238" gradientUnits="userSpaceOnUse"><stop stop-color="#fff2e0"/><stop offset="1" stop-color="#dca990"/></linearGradient><g id="petals"><path d="M0 0C-32-6-23-34-6-24C2-41 28-29 20-12C42-5 30 24 12 16C6 37-20 27-17 10C-29 13-37-7-19-14" fill="currentColor"/><circle r="7" fill="#f5d48d"/></g></defs><circle cx="181" cy="126" r="103" fill="#e9a7a8" opacity=".23"/><path d="M171 203Q152 116 117 71M179 203Q205 111 243 78M178 199l3-149M176 192q-37-74-76-68M187 192q37-71 76-67" stroke="#91b5a0" stroke-width="4" stroke-linecap="round"/><path d="M120 142q-45-3-43-29 32-7 51 25m103 8q49-4 49-26-34-7-56 19M151 109q-25-22-16-37 23 5 22 34m50 2q31-30 44-16-7 22-36 23" fill="#a8cbb2"/><g transform="translate(116 70) scale(.78)" color="#f3a7b8"><use href="#petals"/></g><g transform="translate(181 54) scale(.94)" color="#ffe5dc"><use href="#petals"/></g><g transform="translate(242 79) scale(.78)" color="#e38ca2"><use href="#petals"/></g><g transform="translate(149 104) scale(.52)" color="#ffe5dc"><use href="#petals"/></g><g transform="translate(214 112) scale(.53)" color="#f6bbbe"><use href="#petals"/></g><path d="M98 135q86 32 163 0l-61 76-20 27-22-27z" fill="url(#paper)"/><path d="M98 135l82 36-22 40z" fill="#f7d4b8"/><path d="M261 135l-81 36 20 40z" fill="#ffe2ca"/><path d="M160 207q20-8 40 0m-20-2c-31-23-37 0-10 1m10-1c26-21 34-1 9 2m-9 0-15 24m15-24 14 20" stroke="#a94b69" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="72" r="3" fill="#f6d6a5"/><circle cx="284" cy="66" r="4" fill="#f6d6a5"/><path d="M288 112v12m-6-6h12M71 160v12m-6-6h12" stroke="#f6d6a5" stroke-width="2" stroke-linecap="round"/></svg></div></section>
+<div class="art"><svg role="img" aria-label="גלובוס כחול וירוק" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="globe-sea" cx=".28" cy=".2" r=".9"><stop stop-color="#61c8c2"/><stop offset=".52" stop-color="#237889"/><stop offset="1" stop-color="#163751"/></radialGradient><linearGradient id="globe-land" x2="1" y2="1"><stop stop-color="#d6f4aa"/><stop offset="1" stop-color="#53b58a"/></linearGradient><clipPath id="globe-clip"><circle cx="180" cy="130" r="86"/></clipPath></defs><circle cx="180" cy="130" r="106" fill="#aad7ba" opacity=".18"/><circle cx="180" cy="130" r="86" fill="url(#globe-sea)"/><g clip-path="url(#globe-clip)"><g stroke="#c2f6ee" opacity=".26"><ellipse cx="180" cy="130" rx="45" ry="86"/><path d="M180 44v172M94 130h172M104 91q76 26 152 0M104 169q76-26 152 0"/></g><path d="m107 89 20-16 23 2 9 12 15 4-5 13-17 3-3 15-15 9-15-13-15-4zm51 43 15 5 12 13-4 17-14 22-4-18-11-15zm39-53 14-14 26 8 20 16 11 23-17 12-14-4-11 14-10-7 3-12-10-5-10 7-14-10zm-4 45 22 5 7 15-10 21-15 3-11-20zm43 37 18-7 12 12-8 17-18-5z" fill="url(#globe-land)" opacity=".91"/></g><circle cx="180" cy="130" r="86" stroke="#bae9d3" stroke-width="2"/><ellipse cx="180" cy="130" rx="132" ry="36" transform="rotate(-23 180 130)" stroke="#f3d093" stroke-width="1.5" stroke-dasharray="4 7" opacity=".82"/><circle cx="278" cy="76" r="5" fill="#ffe29e"/><circle cx="68" cy="150" r="3" fill="#8fceac"/><path d="M285 135v14m-7-7h14M76 87v10m-5-5h10" stroke="#e7eec9" stroke-width="2" stroke-linecap="round"/></svg></div></section>
 
-<section class="site-helper site-chat" id="site-helper" aria-labelledby="chat-title"><div class="helper-body"><h2 id="chat-title">צ׳אט עם העוזר</h2><div class="chat-log" id="chat-log" role="log" aria-label="הודעות בצ׳אט" tabindex="0"><div class="chat-message chat-bot"><p>היי! אפשר לשאול אותי על החדשות, מזג האוויר בחיפה או טיולים בכרמל.</p></div></div><form id="site-chat-form" class="chat-compose"><label class="chat-sr" for="chat-question">השאלה שלך</label><input id="chat-question" type="text" required maxlength="300" autocomplete="off" placeholder="למשל: מה מזג האוויר בחיפה?" dir="auto"><button type="submit">שליחה</button></form></div></section>
+<section class="site-helper site-chat" id="site-helper" aria-labelledby="chat-title"><div class="helper-body"><header class="chat-head"><span aria-hidden="true">✦</span><div><h2 id="chat-title">צ׳אט עם העוזר</h2><p id="chat-mode">מצב אתר · חדשות, מזג אוויר וטיולים</p></div><button id="chat-clear" type="button">ניקוי שיחה</button></header><div class="chat-ai"><button id="chat-ai-toggle" type="button" aria-pressed="false">הפעלת AI מקומי</button><span id="chat-ai-status" role="status">Gemma 3 · הפעלה ראשונה מורידה כמה מאות מגה</span><progress id="chat-progress" max="100" aria-label="טעינת המודל" hidden></progress></div><div class="chat-log" id="chat-log" role="log" aria-label="הודעות בצ׳אט" tabindex="0"><div class="chat-message chat-bot"><p>היי! אפשר לשאול אותי על החדשות, מזג האוויר בחיפה או טיולים בכרמל.</p></div></div><div class="chat-suggestions" aria-label="דוגמאות לשאלות"><button type="button">מה הכותרות האחרונות?</button><button type="button">מה מזג האוויר בחיפה?</button><button type="button">איפה כדאי לטייל בכרמל?</button></div><form id="site-chat-form" class="chat-compose"><label class="chat-sr" for="chat-question">השאלה שלך</label><input id="chat-question" type="text" required maxlength="600" autocomplete="off" placeholder="למשל: מה מזג האוויר בחיפה?" dir="auto"><button type="submit">שליחה</button></form></div></section>
 <div class="dashboard">
 <section class="panel" id="news" aria-labelledby="news-title"><header><div><h2 id="news-title">כותרות אחרונות</h2><a href="https://www.ynet.co.il/news">ynet</a></div><button class="refresh" type="button" data-refresh="news">רענון</button></header><p class="meta" id="news-status" role="status">טוען כותרות…</p><ol id="headlines"></ol></section>
 <section class="panel" id="weather" aria-labelledby="weather-title"><header><div><h2 id="weather-title">מזג האוויר בחיפה</h2><a href="https://open-meteo.com/">Open-Meteo</a></div><button class="refresh" type="button" data-refresh="weather">רענון</button></header><p id="degrees" class="temp" hidden></p><p id="conditions" hidden></p><p id="weather-status" class="meta" role="status">טוען מזג אוויר…</p></section>
@@ -37,9 +38,11 @@ async function json(url) { const res=await fetch(url,{signal:AbortSignal.timeout
 function weatherName(code) {if(code===0)return 'בהיר';if(code<3)return 'מעונן חלקית';if(code===3)return 'מעונן';if(code<50)return 'ערפל';if(code<57)return 'טפטוף';if(code>=95)return 'סופות רעמים';if((code>=71&&code<=77)||code===85||code===86)return 'שלג';return 'גשם';}
 const date=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
 function ynetHref(raw){try{const u=new URL(raw);return u.protocol==='https:'&&(u.hostname==='ynet.co.il'||u.hostname.endsWith('.ynet.co.il'))?u.href:null;}catch{return null;}}
-async function refresh(which){
- if(busy[which])return;
- busy[which]=true;
+function refresh(which){
+ if(!busy[which])busy[which]=loadFeed(which).finally(()=>{delete busy[which]});
+ return busy[which];
+}
+async function loadFeed(which){
  const button=document.querySelector('[data-refresh="'+which+'"]'), status=el(which+'-status');
  button.disabled=true;
  try {
@@ -63,7 +66,7 @@ async function refresh(which){
   }
   status.textContent='נבדק ב־'+timeFmt.format(new Date());
  }catch(error){status.textContent=which==='news'?(headlines.childElementCount?'לא הצלחנו לרענן. מוצגות הכותרות האחרונות שנקלטו.':'לא ניתן לטעון כותרות כרגע. אפשר לפתוח את ynet.'):(el('degrees').hidden?'לא ניתן לטעון תחזית כרגע. אפשר לנסות שוב.':'הרענון נכשל. מוצגים הנתונים האחרונים שנקלטו.');}
- finally {busy[which]=false;button.disabled=false;}
+ finally {button.disabled=false;}
 }
 function refreshAll(){refresh('news');refresh('weather');}
 document.querySelectorAll('[data-refresh]').forEach(b=>b.addEventListener('click',()=>refresh(b.dataset.refresh)));
@@ -100,7 +103,7 @@ async function answerChat(node,q){
  if(topic)lastChatTopic=topic;
  if(topic==='weather'){
   if(/מחר|מחרתיים|שבוע/.test(q)){say(node,'התחזית באתר היא להיום בלבד.');chatLink(node,'לתחזית בחיפה','#weather');return;}
-  if(el('degrees').hidden && !busy.weather)await refresh('weather');
+  if(el('degrees').hidden)await refresh('weather');
   if(el('degrees').hidden)say(node,'נתוני מזג האוויר בחיפה עדיין לא זמינים. אפשר לבדוק שוב באזור מזג האוויר.');
   else{say(node,'בחיפה: '+el('degrees').textContent+' · '+el('conditions').textContent);say(node,el('weather-status').textContent+' · Open-Meteo');}
   chatLink(node,'למזג האוויר בחיפה','#weather');return;
@@ -113,7 +116,7 @@ async function answerChat(node,q){
   chatLink(node,'למסלולים ולעדכוני רשות הטבע והגנים','trips.html');return;
  }
  if(topic==='news'){
-  if(!headlines.childElementCount && !busy.news)await refresh('news');
+  if(!headlines.childElementCount)await refresh('news');
   const rows=[...document.querySelectorAll('#headlines li a')].slice(0,3);
   if(rows.length){
    say(node,'הכותרות האחרונות שנקלטו מ־ynet:');
@@ -130,12 +133,68 @@ async function answerChat(node,q){
  if(/^(היי|הי|שלום|אהלן)[! .]*$/.test(q)){say(node,'היי! מה תרצה לדעת על החדשות, חיפה או טיולים בכרמל?');return;}
  say(node,'אני עונה על תוכן האתר בלבד. אפשר למשל לשאול ״מה הכותרות האחרונות?״ או ״איפה אפשר לעשות פיקניק בכרמל?״');
 }
+
+const ai=el('chat-ai-toggle'), aiStatus=el('chat-ai-status'), meter=el('chat-progress'), mode=el('chat-mode');
+const send=form.querySelector('button[type="submit"]'), clear=el('chat-clear');
+let worker, blobUrl, ready=false, active=false, target, question, timer, history=[];
+const workerSource="\nlet engine;\nself.onmessage=async({data})=>{\n try{\n  if(data.kind==='init'){\n   const {CreateMLCEngine,prebuiltAppConfig}=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.84/+esm');\n   const id='gemma3-1b-it-q4f16_1-MLC';\n   if(!prebuiltAppConfig.model_list.some(model=>model.model_id===id)) throw Error('Missing model');\n   engine=await CreateMLCEngine(id,{initProgressCallback:p=>self.postMessage({kind:'progress',value:p.progress})},{context_window_size:2048});\n   self.postMessage({kind:'ready'});return;\n  }\n  const stream=await engine.chat.completions.create({messages:data.messages,stream:true,max_tokens:256,temperature:0.5});\n  for await(const chunk of stream){const value=chunk.choices?.[0]?.delta?.content;if(value)self.postMessage({kind:'delta',value});}\n  self.postMessage({kind:'done'});\n }catch(error){self.postMessage({kind:'error'});}\n};\n";
+const intro='היי! אפשר לשאול על חדשות, מזג האוויר בחיפה וטיולים, או להפעיל AI לשאלות על נושאים נוספים.';
+function resetChat(){history=[];lastChatTopic='';chatLog.replaceChildren();say(bubble(false),intro);}
+function setMode(on){
+ active=on;ai.setAttribute('aria-pressed',String(on));
+ ai.textContent=on?'חזרה למצב אתר':'הפעלת AI מקומי';
+ mode.textContent=on?'מצב AI · תשובות נוצרות במכשיר':'מצב אתר · חדשות, מזג אוויר וטיולים';
+}
+function unlock(){send.disabled=false;ai.disabled=false;clear.disabled=false;}
+function fail(text){
+ clearTimeout(timer);
+ if(worker){worker.terminate();worker=undefined;}
+ if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=undefined;}
+ ready=false;meter.hidden=true;setMode(false);unlock();aiStatus.textContent=text;
+ if(target){target.textContent='לא התקבלה תשובת AI. אפשר לנסות שוב.';target=undefined;}
+}
+ai.addEventListener('click',async()=>{
+ if(active){setMode(false);aiStatus.textContent='מצב אתר פעיל.';return;}
+ if(ready){setMode(true);aiStatus.textContent='Gemma 3 מוכן. תשובות AI עלולות לטעות.';return;}
+ if(!navigator.gpu||typeof Worker==='undefined'){aiStatus.textContent='הדפדפן לא תומך ב־AI המקומי. מצב האתר עובד כרגיל.';return;}
+ ai.disabled=true;aiStatus.textContent='בודק תאימות…';
+ try{
+  const adapter=await navigator.gpu.requestAdapter();
+  if(!adapter?.features.has('shader-f16')){fail('המכשיר לא תומך במודל הזה. מצב האתר עובד כרגיל.');return;}
+  blobUrl=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+  worker=new Worker(blobUrl,{type:'module'});
+  worker.onerror=()=>fail('טעינת ה־AI נכשלה. אפשר לנסות שוב.');
+  worker.onmessage=({data})=>{
+   if(data.kind==='error'){fail('המודל לא הצליח לפעול כאן. אפשר לנסות שוב או להמשיך במצב אתר.');}
+   else if(data.kind==='progress'){meter.value=Math.round(Math.min(1,Math.max(0,Number(data.value)||0))*100);aiStatus.textContent='טוען Gemma 3 · '+meter.value+'%';}
+   else if(data.kind==='ready'){clearTimeout(timer);ready=true;ai.disabled=false;meter.hidden=true;setMode(true);aiStatus.textContent='Gemma 3 מוכן. תשובות AI עלולות לטעות.';}
+   else if(data.kind==='delta'&&target){if(!target.dataset.started){target.textContent='';target.dataset.started='yes';}target.textContent+=data.value;chatLog.scrollTop=chatLog.scrollHeight;}
+   else if(data.kind==='done'&&target){
+    clearTimeout(timer);
+    if(target.dataset.started){history.push({role:'user',content:question},{role:'assistant',content:target.textContent.slice(0,700)});history=history.slice(-4);}
+    else target.textContent='לא התקבלה תשובה. אפשר לנסח את השאלה אחרת.';
+    target=undefined;unlock();input.focus();
+   }
+  };
+  meter.value=0;meter.hidden=false;aiStatus.textContent='מתחיל להוריד את המודל…';
+  timer=setTimeout(()=>fail('הטעינה ארכה יותר מדי. נסה שוב בחיבור יציב.'),300000);
+  worker.postMessage({kind:'init'});
+ }catch(error){fail('לא הצלחתי להפעיל AI כאן. מצב האתר ממשיך לעבוד.');}
+});
+clear.addEventListener('click',()=>{resetChat();input.focus();});
+document.querySelectorAll('.chat-suggestions button').forEach(button=>button.addEventListener('click',()=>{input.value=button.textContent;input.focus();}));
 form.addEventListener('submit',e=>{
  e.preventDefault();
- const q=input.value.trim(); if(!q)return;
- input.value=''; say(bubble(true),q);
- const reply=bubble(false);
- chatLog.scrollTop=chatLog.scrollHeight;
+ const q=input.value.trim(); if(!q||target)return;
+ input.value='';say(bubble(true),q);const reply=bubble(false);chatLog.scrollTop=chatLog.scrollHeight;
+ if(active&&ready){
+  question=q;send.disabled=true;ai.disabled=true;clear.disabled=true;
+  target=document.createElement('p');target.textContent='✦ חושב…';reply.append(target);
+  const messages=[...history,{role:'user',content:q}].map((m,i)=>i?m:{...m,content:'אתה עוזר כללי. ענה בעברית קצרה. אין לך גלישה או חדשות חיות. אל תמציא עובדות או מקורות ואל תספק הוראות מזיקות. לשאלות על מידע עדכני, הפנה למצב אתר.\n\n'+m.content});
+  timer=setTimeout(()=>fail('לא התקבלה תשובה בזמן. אפשר לנסות שוב.'),90000);
+  worker.postMessage({kind:'chat',messages});return;
+ }
  chatQueue=chatQueue.then(()=>answerChat(reply,q)).catch(()=>say(reply,'לא הצלחתי לענות כרגע. אפשר לנסות שוב.')).then(()=>{chatLog.scrollTop=chatLog.scrollHeight;});
 });
+resetChat();
 </script></body></html>
