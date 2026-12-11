@@ -3,8 +3,63 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="דף הבית של פרויקט שלום"><title>שלום | דף הבית</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101d22;color:#f5f9f4;font:1.05rem/1.65 system-ui,Arial,sans-serif}a{color:inherit}header,main,footer{width:min(88%,70rem);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;border-bottom:1px solid #405452}.brand{font-weight:800;text-decoration:none}nav a{color:#c7ddd4;text-underline-offset:.3em}.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;padding:clamp(3rem,9vw,8rem) 0;align-items:center}h1{font-size:clamp(5rem,15vw,11rem);line-height:.9;letter-spacing:-.065em;margin:.12em 0 .25em}h2{font-size:clamp(1.65rem,4vw,2.8rem);margin:0 0 .35em}p{margin:0 0 1.15em;max-width:37ch;color:#d2e2db}.tag{color:#bafb9a;font-weight:750}.art{background:#bafb9a;border-radius:2rem;min-height:16rem;display:grid;place-items:center;overflow:hidden;aspect-ratio:1.25}.art svg{width:85%;height:auto}.about{padding:2.5rem 0;border-top:1px solid #405452}footer{padding:1.5rem 0;color:#afc4bd;font-size:.95rem}a:focus-visible{outline:3px solid #f2e297;outline-offset:.25em}@media(max-width:700px){.hero{grid-template-columns:1fr;gap:2rem}.art{min-height:0;max-height:20rem}.hero{padding:3rem 0}}
+
+header{width:auto;margin-inline-start:14rem;padding-inline:clamp(1rem,4vw,4rem)}main,footer{width:auto;margin-inline:clamp(1rem,4vw,4rem);margin-inline-start:calc(14rem + clamp(1rem,4vw,4rem))}
+.sidebar{position:fixed;inset:0 0 0 auto;width:14rem;padding:2rem 1.35rem;background:#14272c;border-inline-end:1px solid #405452;z-index:2}.sidebar strong{display:block;color:#bafb9a;font-size:1.45rem;margin-bottom:2rem}.sidebar a{display:block;padding:.65rem .8rem;border-radius:.5rem;text-decoration:none}.sidebar a:hover,.sidebar a:focus-visible{background:#29423f}.nav-toggle{display:none}.hero{padding-block:clamp(2rem,5vw,4rem)}.hero h1{font-size:clamp(4rem,12vw,8rem)}.dashboard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem;margin-bottom:2rem}.panel{padding:1.35rem;background:#172a30;border:1px solid #405452;border-radius:1rem;scroll-margin-top:1rem}.panel h2{font-size:1.55rem}.panel header{display:flex;justify-content:space-between;gap:.75rem;padding:0 0 .75rem;margin:0 0 .85rem;border:0;align-items:start}.panel a{color:#bafb9a}.panel h2,.panel p{margin-bottom:.4rem}.panel .meta,time{color:#bad0c7;font-size:.9rem}.panel ol{padding:0;list-style:none;margin:.75rem 0 0}.panel li{padding:.6rem 0;border-top:1px solid #405452}.panel li a{display:block;font-weight:650;text-decoration-thickness:1px;text-underline-offset:.2em}.temp{font-size:3rem;font-weight:750;color:#f5f9f4;line-height:1.1}.refresh,.nav-toggle{color:inherit;background:#29423f;border:1px solid #68837a;border-radius:.6rem;padding:.45rem .7rem;cursor:pointer;font:inherit}.refresh:focus-visible,.nav-toggle:focus-visible{outline:3px solid #f2e297;outline-offset:2px}.panel [hidden]{display:none}
+@media(max-width:900px){.dashboard{grid-template-columns:1fr}}@media(max-width:700px){header,main,footer{margin-inline:5%;padding-inline:0}.sidebar{position:static;width:auto;margin:0 5%;padding:.4rem 0;background:none;border:0}.sidebar strong{display:none}.sidebar nav{display:flex;flex-wrap:wrap}.sidebar[data-closed]{display:none}.nav-toggle{display:inline-block}.panel{scroll-margin-top:.5rem}}
 </style></head><body id="top">
-<header><a href="#top" class="brand">שלום</a><nav aria-label="ניווט ראשי"><a href="#about">על האתר</a></nav></header>
-<main><section class="hero" aria-labelledby="welcome"><div><span class="tag">ברוכים הבאים</span><h1 id="welcome">שלום.</h1><p>זה דף הבית של פרויקט שלום. מכאן אפשר להתחיל לבנות את מה שיבוא בהמשך.</p></div>
+<header><a href="#top" class="brand">שלום</a><button type="button" class="nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">תפריט</button></header>
+<aside id="sidebar" class="sidebar" data-closed><strong>שלום</strong><nav aria-label="ניווט ראשי"><a href="#top">דף הבית</a><a href="#news">חדשות</a><a href="#weather">מזג אוויר</a><a href="#about">על האתר</a></nav></aside><main><section class="hero" aria-labelledby="welcome"><div><span class="tag">ברוכים הבאים</span><h1 id="welcome">שלום.</h1><p>זה דף הבית של פרויקט שלום. מכאן אפשר להתחיל לבנות את מה שיבוא בהמשך.</p></div>
 <div class="art" aria-hidden="true"><svg viewBox="0 0 360 260" fill="none"><rect x="31" y="36" width="258" height="141" rx="65" transform="rotate(-8 31 36)" fill="#213b37"/><path d="M85 153l-12 56 63-44" fill="#213b37"/><rect x="91" y="85" width="239" height="121" rx="60" fill="#faf6dd"/><path d="M270 198l14 30-54-25" fill="#faf6dd"/><circle cx="168" cy="145" r="10" fill="#213b37"/><circle cx="209" cy="145" r="10" fill="#213b37"/><circle cx="250" cy="145" r="10" fill="#213b37"/></svg></div></section>
-<section class="about" id="about"><h2>על האתר</h2><p>זאת גרסה ראשונה של דף הפתיחה. אפשר לעדכן את הטקסט, להוסיף קישורים או להפוך את הדף לאתר שלם.</p></section></main><footer>פרויקט שלום</footer></body></html>
+
+<div class="dashboard">
+<section class="panel" id="news" aria-labelledby="news-title"><header><div><h2 id="news-title">כותרות אחרונות</h2><a href="https://www.ynet.co.il/news">ynet</a></div><button class="refresh" type="button" data-refresh="news">רענון</button></header><p class="meta" id="news-status" role="status">טוען כותרות…</p><ol id="headlines"></ol></section>
+<section class="panel" id="weather" aria-labelledby="weather-title"><header><div><h2 id="weather-title">מזג האוויר בחיפה</h2><a href="https://open-meteo.com/">Open-Meteo</a></div><button class="refresh" type="button" data-refresh="weather">רענון</button></header><p id="degrees" class="temp" hidden></p><p id="conditions" hidden></p><p id="weather-status" class="meta" role="status">טוען מזג אוויר…</p></section>
+</div><section class="about" id="about"><h2>על האתר</h2><p>זאת גרסה ראשונה של דף הפתיחה. אפשר לעדכן את הטקסט, להוסיף קישורים או להפוך את הדף לאתר שלם.</p></section></main><footer>פרויקט שלום</footer><script>
+const el = id => document.getElementById(id);
+const timeFmt = new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
+const links = document.querySelectorAll('.sidebar a');
+const toggle = el('nav-toggle'), side=el('sidebar');
+toggle.addEventListener('click',()=>{const closed=side.toggleAttribute('data-closed');toggle.setAttribute('aria-expanded',String(!closed));});
+links.forEach(link=>link.addEventListener('click',()=>{side.setAttribute('data-closed','');toggle.setAttribute('aria-expanded','false');}));
+const rss='https://www.ynet.co.il/Integration/StoryRss2.xml';
+const weather='https://api.open-meteo.com/v1/forecast?latitude=32.79&longitude=34.99&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FJerusalem&forecast_days=1';
+const headlines=el('headlines');
+let busy={};
+async function json(url) { const res=await fetch(url,{signal:AbortSignal.timeout(9000),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}); if(!res.ok)throw Error(res.status);return res.json(); }
+function weatherName(code) {if(code===0)return 'בהיר';if(code<3)return 'מעונן חלקית';if(code===3)return 'מעונן';if(code<50)return 'ערפל';if(code<57)return 'טפטוף';if(code>=95)return 'סופות רעמים';if((code>=71&&code<=77)||code===85||code===86)return 'שלג';return 'גשם';}
+const date=new Intl.DateTimeFormat('he-IL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
+function ynetHref(raw){try{const u=new URL(raw);return u.protocol==='https:'&&(u.hostname==='ynet.co.il'||u.hostname.endsWith('.ynet.co.il'))?u.href:null;}catch{return null;}}
+async function refresh(which){
+ if(busy[which])return;
+ busy[which]=true;
+ const button=document.querySelector('[data-refresh="'+which+'"]'), status=el(which+'-status');
+ button.disabled=true;
+ try {
+  if(which==='news'){
+   const data=await json('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss));
+   if(data.status!=='ok'||!Array.isArray(data.items))throw Error('Feed unavailable');
+   const rows=[];
+   for(const item of data.items.slice(0,10)){const href=ynetHref(item.link);if(!href||typeof item.title!=='string'||!item.title.trim())continue;
+    const li=document.createElement('li'),a=document.createElement('a');a.href=href;a.textContent=item.title;li.append(a);
+    if(item.pubDate){const t=new Date(String(item.pubDate).replace(' ','T')+(String(item.pubDate).endsWith('Z')?'':'Z'));if(!isNaN(+t)){const when=document.createElement('time');when.dateTime=t.toISOString();when.textContent=date.format(t);li.append(when);}}
+    rows.push(li);
+   }
+   if(!rows.length)throw Error('Feed empty');
+   headlines.replaceChildren(...rows);
+  }else{
+   const data=await json(weather), c=data.current, d=data.daily;
+   if(!Number.isFinite(c?.temperature_2m)||!Number.isFinite(c?.weather_code)||!Number.isFinite(c?.wind_speed_10m)||!Number.isFinite(d?.temperature_2m_min?.[0])||!Number.isFinite(d?.temperature_2m_max?.[0]))throw Error('Weather unavailable');
+   el('degrees').textContent=Math.round(c.temperature_2m)+'°C';
+   el('conditions').textContent=weatherName(c.weather_code)+' · היום '+Math.round(d.temperature_2m_min[0])+'° עד '+Math.round(d.temperature_2m_max[0])+'° · רוח '+Math.round(c.wind_speed_10m)+' קמ״ש';
+   el('degrees').hidden=el('conditions').hidden=false;
+  }
+  status.textContent='נבדק ב־'+timeFmt.format(new Date());
+ }catch(error){status.textContent=which==='news'?(headlines.childElementCount?'לא הצלחנו לרענן. מוצגות הכותרות האחרונות שנקלטו.':'לא ניתן לטעון כותרות כרגע. אפשר לפתוח את ynet.'):(el('degrees').hidden?'לא ניתן לטעון תחזית כרגע. אפשר לנסות שוב.':'הרענון נכשל. מוצגים הנתונים האחרונים שנקלטו.');}
+ finally {busy[which]=false;button.disabled=false;}
+}
+function refreshAll(){refresh('news');refresh('weather');}
+document.querySelectorAll('[data-refresh]').forEach(b=>b.addEventListener('click',()=>refresh(b.dataset.refresh)));
+refreshAll();setInterval(()=>{if(!document.hidden)refreshAll();},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshAll();});
+</script></body></html>
