@@ -1,12 +1,51 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="בדיחות קצרות בעברית שמתחלפות אוטומטית"><title>בדיחות מתחלפות | חדשות של המדינה</title><style>
 :root{color-scheme:light;--bg:#f4f6fa;--ink:#132443;--blue:#234eb5;--line:#dce3ee}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,Arial,sans-serif}a{color:inherit}:focus-visible{outline:3px solid #536fca;outline-offset:4px}.wrap{width:min(92%,76rem);margin:auto}.top{background:#fff;border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.65rem 0}nav a{padding:.42rem .8rem;border-radius:.55rem;text-decoration:none;font-weight:700}nav a:hover,nav a[aria-current]{background:#eaf0ff;color:var(--blue)}.mast{padding:clamp(2.1rem,7vw,5rem) 0 1.2rem;border-bottom:1px solid var(--line)}h1{font-size:clamp(2.45rem,7vw,5.4rem);line-height:1.1;letter-spacing:-.055em;margin:0 0 .45rem}.mast p{color:#526078;margin:0}.joke{max-width:50rem;margin:1.2rem 0;padding:clamp(1.3rem,6vw,3.3rem);min-height:15rem;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:1.2rem}.joke h2{margin:0;font-size:clamp(1.38rem,3.5vw,2.2rem);line-height:1.3}.joke p{margin:.62rem 0 1.2rem;font-size:1.14rem;color:#39537f}.controls{display:flex;gap:.6rem;flex-wrap:wrap}button{font:700 1rem system-ui,Arial,sans-serif;min-height:44px;padding:.55rem .85rem;border:1px solid var(--line);border-radius:.65rem;background:white;color:var(--ink);cursor:pointer}button:first-child{background:var(--blue);color:white;border-color:var(--blue)}button:hover{box-shadow:0 0 0 3px #e4ecfb}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-</style></head><body><header class="top"><nav class="wrap" aria-label="ניווט ראשי"><a href="index.html">דף הבית</a><a href="trips.html">טיולים</a><a href="photos.html">תמונות</a><a href="jokes.html" aria-current="page">בדיחות</a></nav></header><main class="wrap"><section class="mast"><h1>בדיחות מתחלפות</h1><p>בדיחה אחרת כל חצי דקה. אפשר גם לדלג או להשהות.</p></section><section class="joke" aria-label="הבדיחה הנוכחית"><h2 id="question">למה המחשב הלך לרופא?</h2><p id="answer">הוא תפס וירוס.</p><div class="controls"><button id="next" type="button">בדיחה הבאה ↻</button><button id="pause" type="button" aria-pressed="false">השהיית החלפה</button></div><span id="announce" class="sr" role="status"></span></section></main><script>
+</style></head><body><header class="top"><nav class="wrap" aria-label="ניווט ראשי"><a href="index.html">דף הבית</a><a href="trips.html">טיולים</a><a href="photos.html">תמונות</a><a href="jokes.html" aria-current="page">בדיחות</a></nav></header><main class="wrap"><section class="mast"><h1>בדיחות מתחלפות</h1><p>בדיחה אחרת כל חצי דקה. אפשר גם לדלג או להשהות.</p></section><section class="joke" aria-label="הבדיחה הנוכחית"><h2 id="question">למה המחשב הלך לרופא?</h2><p id="answer">הוא תפס וירוס.</p><div class="controls"><button id="next" type="button">בדיחה הבאה ↻</button><button id="pause" type="button" aria-pressed="false">השהיית החלפה</button></div><p id="joke-source" aria-live="off" style="font-size:.84rem;color:#526078;margin:.75rem 0 0"></p><span id="announce" class="sr" role="status"></span></section></main><script>
 const jokes=[["למה המחשב הלך לרופא?","הוא תפס וירוס."],["מה אמר הקיר לקיר השני?","ניפגש בפינה."],["למה ספר החשבון היה עצוב?","היו לו יותר מדי בעיות."],["מה אמר האפס לשמונה?","יפה לך החגורה."],["למה המטאטא איחר?","הוא נסחף בעבודה."],["למה העגבנייה הסמיקה?","היא ראתה את הרוטב מתלבש."],["איך קוראים לדג בלי עין?","דג. עדיין דג, רק קצת פחות רואה."],["מה הקפה אמר כשהתחילו ללחוץ עליו?","רגע, אני כבר אספרסו."],["למה השעון הוריד הילוך?","כי הגיע הזמן."],["מה אמרה המעלית במבחן העבודה?","אני טובה עם עליות וירידות."],["למה הסוללה לא התווכחה?","לא היה לה כוח."],["למה העיפרון אהב להתחיל מחדש?","תמיד היה לו מחק."],["מה אמר מד החום ביום חם?","תפסיקו להעלות את הטון."],["למה הטלפון לקח חופש?","הוא היה על אחוז אחד."],["מה אמרה הכפית למרק?","אני רק באה לערבב קצת."],["למה הגלידה לא שמרה סוד?","היא נמסה תחת לחץ."]];const question=document.querySelector('#question'),answer=document.querySelector('#answer'),pause=document.querySelector('#pause'),announce=document.querySelector('#announce');
-let order=[],shown=-1,timer=null,paused=false;
+
+const api='https://v2.jokeapi.dev/joke/Pun,Programming?safe-mode&type=twopart&lang=en';
+const translate='https://shalom-chat.dane73566.workers.dev/chat';
+const src=document.querySelector('#joke-source'),nextButton=document.querySelector('#next');
+let order=[],shown=-1,timer=null,paused=false,busy=false;
+const seen=new Set(), translations=new Map();
 function replenish(){order=Array.from(jokes.keys());for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}if(order[0]===shown)[order[0],order[1]]=[order[1],order[0]];}
-function next(speak=false){if(!order.length)replenish();shown=order.shift();[question.textContent,answer.textContent]=jokes[shown];if(speak)announce.textContent=jokes[shown].join(' ');}
+function local(){if(!order.length)replenish();shown=order.shift();return jokes[shown];}
+function present(pair,source,speak){
+ [question.textContent,answer.textContent]=pair;
+ question.dir=answer.dir='auto';
+ if(source){
+  const link=document.createElement('a');link.href='https://v2.jokeapi.dev/';link.textContent='JokeAPI';
+  src.replaceChildren(document.createTextNode('מקור: '),link,document.createTextNode(source==='en'?' · באנגלית במקור':' · תרגום אוטומטי'));
+ }else src.textContent='בדיחה מהמאגר המקומי';
+ if(speak)announce.textContent=pair.join(' ');
+}
+function isSafeJoke(d){return d?.error===false&&d?.safe===true&&d?.type==='twopart'&&typeof d.setup==='string'&&typeof d.delivery==='string'&&d.setup.trim()&&d.delivery.trim()&&d.setup.length+d.delivery.length<440&&!Object.values(d.flags??{}).some(Boolean);}
+async function translation(d){
+ if(translations.has(d.id))return translations.get(d.id);
+ const question='תרגם את הבדיחה הבאה לעברית קצרה. החזר רק שאלה ואז תשובה, מופרדות בדיוק בסימן |||. אל תוסיף הסברים. הטקסט לתרגום: '+JSON.stringify([d.setup,d.delivery]);
+ const response=await fetch(translate,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(6500)});
+ if(!response.ok)return null;
+ const text=(await response.json()).answer;
+ const pair=typeof text==='string'?text.split('|||').map(x=>x.trim()):[];
+ if(pair.length!==2||!pair.every(x=>/[\u0590-\u05ff]/.test(x)&&x.length<340))return null;
+ translations.set(d.id,pair);return pair;
+}
+async function next(speak=false){
+ if(busy)return;
+ busy=true;nextButton.disabled=true;
+ try{
+  const response=await fetch(api,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
+  if(!response.ok)throw Error('Feed unavailable');
+  const d=await response.json();
+  if(!isSafeJoke(d)||seen.has(d.id))throw Error('No new safe joke');
+  if(seen.size>20)seen.clear();seen.add(d.id);
+  const he=await translation(d).catch(()=>null);
+  present(he??[d.setup,d.delivery],he?'he':'en',speak);
+ }catch{present(local(),null,speak);}
+ finally{busy=false;nextButton.disabled=false;}
+}
 function reset(){clearInterval(timer);if(!paused)timer=setInterval(()=>{if(!document.hidden)next();},30000);}
-document.querySelector('#next').onclick=()=>{next(true);reset();};
+nextButton.onclick=()=>{next(true);reset();};
 pause.onclick=()=>{paused=!paused;pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'המשך החלפה אוטומטית':'השהיית החלפה';reset();};
 next();reset();
 </script></body></html>
