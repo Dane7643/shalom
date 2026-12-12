@@ -53,9 +53,41 @@ async function whatsappWebhook(request,env,url) {
   return reply("OK");
 }
 
+
+async function telegramWebhook(request, env) {
+  const respond=(status,message)=>new Response(message,{status,headers:{"Cache-Control":"no-store"}});
+  const token=env.TELEGRAM_BOT_TOKEN, secret=env.TELEGRAM_WEBHOOK_SECRET;
+  if(!token||!secret||!env.LIMIT)return respond(503,"Not configured");
+  if(request.method!=="POST")return respond(405,"Method not allowed");
+  const signature=request.headers.get("x-telegram-bot-api-secret-token");
+  if(!signature||signature!==secret)return respond(403,"Forbidden");
+  let update;
+  try {
+    const reader=request.body.getReader(), decoder=new TextDecoder();
+    let size=0, text="";
+    for(;;){
+      const {done,value}=await reader.read();if(done)break;
+      size+=value.byteLength;if(size>65536){await reader.cancel();return respond(413,"Too large");}
+      text+=decoder.decode(value,{stream:true});
+    }
+    update=JSON.parse(text+decoder.decode());
+  } catch {return respond(400,"Invalid update");}
+  const m=update.message;
+  if(m?.chat?.type!=="private"||!Number.isSafeInteger(m.chat.id)||m.from?.is_bot||typeof m.text!=="string")return respond(200,"OK");
+  try {
+    if(!(await env.LIMIT.limit({key:"tg:"+m.chat.id})).success)return respond(200,"OK");
+    const result=await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{
+      method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(6000),
+      body:JSON.stringify({chat_id:m.chat.id,text:whatsappReply(m.text),link_preview_options:{is_disabled:true}})
+    });
+    return result.ok?respond(200,"OK"):respond(502,"Delivery failed");
+  }catch{return respond(502,"Delivery failed");}
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if(url.pathname==="/telegram")return telegramWebhook(request,env);
     if(url.pathname==="/whatsapp")return whatsappWebhook(request,env,url);
     const origin = request.headers.get("Origin");
     const allowed = origin === SITE || origin === SITE_MIRROR;
