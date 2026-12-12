@@ -21,8 +21,8 @@ function showPhotos(){
  const cards=Array.from({length:6},(_,i)=>{
   const frame=document.createElement('figure');frame.className='shot';
   const note=document.createElement('span');note.textContent='התמונה בטעינה…';
-  const img=document.createElement('img');img.alt='';img.width=640;img.height=480;img.decoding='async';img.loading=i<3?'eager':'lazy';img.hidden=true;
-  img.addEventListener('load',()=>{note.hidden=true;img.hidden=false;},{once:true});
+  const img=document.createElement('img');img.alt='';img.width=640;img.height=480;img.decoding='async';img.loading=i<3?'eager':'lazy';img.style.opacity='0';
+  img.addEventListener('load',()=>{note.hidden=true;img.style.opacity='1';},{once:true});
   img.addEventListener('error',()=>{note.textContent='התמונה לא נטענה. אפשר לערבב שוב.';},{once:true});
   frame.append(note,img);
   img.src='https://picsum.photos/seed/'+seed+'-'+i+'/640/480';
