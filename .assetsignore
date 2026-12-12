@@ -1,0 +1,8 @@
+.git/
+.github/
+cloud-chat/
+wrangler.jsonc
+README.md
+.assetsignore
+node_modules/
+.env*
