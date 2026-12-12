@@ -1,15 +1,19 @@
 const SITE = "https://dane7643.github.io";
+const SITE_MIRROR = "https://shalom.dane73566.workers.dev";
+const CHAT_PAGE = SITE + "/shalom/?v=8c01a36#site-helper";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const policy = "אתה עוזר של אתר חדשות של המדינה. ענה בעברית ברורה. אל תמציא מידע עדכני או מקורות, ואל תיתן הוראות מזיקות. אל תבקש פרטי זיהוי.";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
-    const headers = {"Cache-Control":"no-store","Vary":"Origin","Access-Control-Allow-Origin":SITE,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"};
+    const allowed = origin === SITE || origin === SITE_MIRROR;
+    if(url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) return new Response(null,{status:302,headers:{Location:CHAT_PAGE,"Cache-Control":"no-store"}});
+    const headers = {"Cache-Control":"no-store","Vary":"Origin",...(allowed?{"Access-Control-Allow-Origin":origin}:{}),"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"};
     const out = (obj,status=200)=>Response.json(obj,{status,headers});
     if(url.pathname==="/health"&&request.method==="GET")return out({ready:!!env.AI&&!!env.LIMIT});
     if(url.pathname!=="/chat")return out({error:"not_found"},404);
-    if(origin!==SITE)return out({error:"origin_denied"},403);
+    if(!allowed)return out({error:"origin_denied"},403);
     if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
     if(request.method!=="POST")return out({error:"method_not_allowed"},405);
     if(!env.AI||!env.LIMIT)return out({error:"not_configured"},503);
