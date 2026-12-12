@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1426"><title>טטריס | חדשות של המדינה</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#203653,#0b1426 65%);color:#f5f7fb;font:16px system-ui,sans-serif;min-height:100vh}main{max-width:820px;margin:auto;padding:16px 14px 28px}a{color:#badaff}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:16px}h1{font-size:clamp(26px,6vw,42px);margin:0}p{margin:0;color:#c9d9ee}.frame{background:#101d32;border:1px solid #395476;border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}.side{display:grid;gap:12px}.scores{display:flex;gap:16px;flex-wrap:wrap}strong{display:block;color:white;font-size:24px}canvas{display:block;margin:auto;width:min(100%,270px);height:auto;background:#080f1e;border:1px solid #395476;border-radius:8px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}button{font:inherit;font-weight:700;background:#263f5e;color:#fff;border:1px solid #54799e;border-radius:9px;min-height:44px;padding:5px;cursor:pointer;touch-action:manipulation}button.primary{background:#a9d6ff;color:#0b1426}button:focus-visible,a:focus-visible{outline:3px solid #fee179;outline-offset:2px}button:disabled{opacity:.5;cursor:default}#state{min-height:1.4em}.drop{grid-column:2 / 4}@media(max-width:620px){.frame{grid-template-columns:1fr;gap:9px;padding:10px}canvas{width:min(100%,225px,38vh)}.side{gap:7px}.scores{justify-content:center;gap:14px}strong{font-size:19px}.keys{display:none}#state{text-align:center}}
+</style></head><body><main><header><h1>טטריס</h1><a href="index.html">חזרה לדף הבית</a></header><div class="frame"><canvas id="board" tabindex="0" width="240" height="480" aria-label="לוח המשחק"></canvas><section class="side" aria-label="שליטה במשחק"><div class="scores"><span>ניקוד<strong id="score">0</strong></span><span>שורות<strong id="lines">0</strong></span><span>שלב<strong id="level">1</strong></span></div><p id="state" role="status">לחץ על התחלה כדי לשחק.</p><div style="display:flex;gap:8px"><button id="start" class="primary" style="flex:1">התחלה</button><button id="pause" style="flex:1" disabled>השהיה</button></div><div class="controls" aria-label="כפתורי משחק"><button data-act="left" aria-label="שמאלה">←</button><button data-act="rotate" aria-label="סיבוב">↻</button><button data-act="right" aria-label="ימינה">→</button><button data-act="down" aria-label="הורדה">↓</button><button class="drop" data-act="drop" dir="rtl">הפלה מהירה</button></div><p class="keys">חצים להזזה וסיבוב, רווח להפלה מהירה, P להשהיה.</p></section></div></main>
+<script>
+(()=>{'use strict';
+const get=id=>document.getElementById(id),c=get('board').getContext('2d'), W=10,H=20,S=24;
+const shapes=[[[1,1,1,1]],[[2,2],[2,2]],[[0,3,0],[3,3,3]],[[0,4,4],[4,4,0]],[[5,5,0],[0,5,5]],[[6,0,0],[6,6,6]],[[0,0,7],[7,7,7]]];
+const colors=['','#57def2','#f3d76b','#b699fa','#76e098','#ff7b87','#7d9bff','#ffae68'];
+let grid=[],piece=null,bag=[],score=0,lines=0,mode='idle',last=0;
+const blank=()=>Array(W).fill(0);
+function fits(m=piece.m,x=piece.x,y=piece.y){return m.every((row,j)=>row.every((v,i)=>!v||(x+i>=0&&x+i<W&&y+j>=0&&y+j<H&&!grid[y+j][x+i])));}
+function next(){if(!bag.length){bag=shapes.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}const m=bag.pop();piece={m,x:Math.floor((W-m[0].length)/2),y:0};if(!fits())setMode('over');}
+function setMode(value){mode=value;get('pause').disabled=!['play','pause'].includes(mode);get('pause').textContent=mode==='pause'?'המשך':'השהיה';get('start').textContent=mode==='idle'?'התחלה':'משחק חדש';get('state').textContent={idle:'לחץ על התחלה כדי לשחק.',play:'המשחק פעיל',pause:'המשחק מושהה',over:'סוף המשחק'}[mode];}
+const level=()=>1+Math.floor(lines/10);
+function stats(){get('score').textContent=score;get('lines').textContent=lines;get('level').textContent=level();}
+function lock(){piece.m.forEach((row,j)=>row.forEach((v,i)=>{if(v)grid[piece.y+j][piece.x+i]=v;}));const remaining=grid.filter(row=>row.includes(0));const n=H-remaining.length;score+=[0,100,300,500,800][n]*level();lines+=n;grid=Array.from({length:n},blank).concat(remaining);next();}
+function act(a){if(mode!=='play')return;
+if(a==='left'||a==='right'){const x=piece.x+(a==='left'?-1:1);if(fits(piece.m,x))piece.x=x;}
+if(a==='rotate'){const old=piece.m,m=old[0].map((_,i)=>old.map(row=>row[i]).reverse());for(const dx of [0,-1,1,-2,2]){if(fits(m,piece.x+dx)){piece.m=m;piece.x+=dx;break;}}}
+if(a==='down'){if(fits(piece.m,piece.x,piece.y+1)){piece.y++;score++;}else lock();last=performance.now();}
+if(a==='drop'){while(fits(piece.m,piece.x,piece.y+1)){piece.y++;score+=2;}lock();last=performance.now();}
+stats();draw();}
+function draw(){c.fillStyle='#080f1e';c.fillRect(0,0,240,480);const paint=(m,x,y,ghost=false)=>m.forEach((r,j)=>r.forEach((v,i)=>{if(v){c.fillStyle=colors[v];c.globalAlpha=ghost ? .22 : 1;c.fillRect((x+i)*S+1,(y+j)*S+1,S-2,S-2);c.globalAlpha=1;}}));
+paint(grid,0,0);if(piece&&mode!=='over'){let y=piece.y;while(fits(piece.m,piece.x,y+1))y++;paint(piece.m,piece.x,y,true);paint(piece.m,piece.x,piece.y);}}
+function reset(){grid=Array.from({length:H},blank);bag=[];score=lines=0;setMode('play');next();stats();last=performance.now();draw();}
+function pause(){if(mode==='play'){setMode('pause');}else if(mode==='pause'){setMode('play');last=performance.now();}}
+function frame(t){if(mode==='play'&&t-last>=Math.max(95,760-(level()-1)*58)){if(fits(piece.m,piece.x,piece.y+1))piece.y++;else lock();last=t;stats();draw();}requestAnimationFrame(frame);}
+get('start').addEventListener('click',()=>{reset();get('board').focus({preventScroll:true});});get('pause').addEventListener('click',pause);
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key.toLowerCase()==='p'){pause();return;}const a={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'rotate',' ':'drop'}[e.key];if(!a||mode!=='play'||(e.key===' '&&e.target.tagName==='BUTTON'))return;e.preventDefault();if(!(e.repeat&&a==='drop'))act(a);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pause();});grid=Array.from({length:H},blank);draw();requestAnimationFrame(frame);
+})();
+</script></body></html>
