@@ -18,17 +18,35 @@
 .dialog-head button{color:#fff;background:#132443d9;border:1px solid #ffffff75;box-shadow:0 2px 12px #0007}
 .dialog-head button:focus-visible{outline-color:#fff}
 .dialog-view img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;border-radius:0}
+
+.photo-stage{position:relative;width:100%;height:100%;background:#0b152e}.photo-stage:fullscreen{width:100vw;height:100vh}.photo-stage:-webkit-full-screen{width:100vw;height:100vh}.dialog-head{gap:.35rem}.dialog-head button{white-space:nowrap}.dialog-head form{margin:0}#screen-note{position:absolute;bottom:max(1rem,env(safe-area-inset-bottom));left:1rem;right:1rem;z-index:2;width:fit-content;max-width:calc(100% - 2rem);margin:auto;padding:.45rem .75rem;border-radius:.5rem;background:#132443;color:#fff}
 </style></head>
 <body><header class="top"><nav class="wrap" aria-label="ניווט ראשי"><a href="index.html">דף הבית</a><a href="trips.html">טיולים</a><a href="photos.html" aria-current="page">תמונות</a></nav></header>
 <main class="wrap"><section class="mast"><div><span class="eyebrow">חדשות של המדינה</span><h1>תמונות מתחלפות</h1><p>שש תמונות אקראיות בכל סבב.</p></div><button id="shuffle" type="button">ערבוב תמונות ↻</button></section>
 <div id="gallery" class="gallery" role="region" aria-label="גלריית תמונות"></div><p id="state" class="sr" role="status"></p>
 <noscript><p>כדי להציג ולהחליף תמונות, יש לאפשר JavaScript.</p></noscript>
 <p class="credit">מקור התמונות: <a href="https://picsum.photos/">Lorem Picsum</a>.</p></main>
-<dialog class="dialog-view" id="photo-view" aria-labelledby="photo-title"><div class="dialog-head"><h2 id="photo-title">תמונה מוגדלת</h2><form method="dialog"><button aria-label="סגירת תמונה" autofocus>סגירה ×</button></form></div><img id="large-photo" alt=""></dialog>
+<dialog class="dialog-view" id="photo-view" aria-labelledby="photo-title"><div class="photo-stage" id="photo-stage"><div class="dialog-head"><h2 id="photo-title">תמונה מוגדלת</h2><button id="screen-mode" type="button" aria-pressed="false">מסך מלא ⛶</button><form method="dialog"><button aria-label="סגירת תמונה" autofocus>סגירה ×</button></form></div><img id="large-photo" alt=""><p id="screen-note" role="status" hidden></p></div></dialog>
 <script>
 const grid=document.querySelector('#gallery'),status=document.querySelector('#state');
 
 const viewer=document.querySelector('#photo-view'), large=document.querySelector('#large-photo'), title=document.querySelector('#photo-title');
+const stage=document.querySelector('#photo-stage'), mode=document.querySelector('#screen-mode'), modeNote=document.querySelector('#screen-note');
+const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function syncScreen(){const active=fullscreenElement()===stage;mode.textContent=active?'יציאה ממסך מלא':'מסך מלא ⛶';mode.setAttribute('aria-pressed',String(active));}
+async function exitScreen(){const fn=document.exitFullscreen||document.webkitExitFullscreen;if(fn&&fullscreenElement()===stage)await fn.call(document);}
+mode.addEventListener('click',async()=>{
+ modeNote.hidden=true;
+ try{
+  if(fullscreenElement()===stage){await exitScreen();return;}
+  if(typeof stage.requestFullscreen==='function'&&document.fullscreenEnabled!==false){await stage.requestFullscreen();return;}
+  if(typeof stage.webkitRequestFullscreen==='function'&&document.webkitFullscreenEnabled!==false){await stage.webkitRequestFullscreen();return;}
+  throw Error('fullscreen unavailable');
+ }catch{modeNote.textContent='הדפדפן לא מאפשר להסתיר את שורת הכלים. התמונה עדיין ממלאת את החלון.';modeNote.hidden=false;}
+});
+document.addEventListener('fullscreenchange',syncScreen);
+document.addEventListener('webkitfullscreenchange',syncScreen);
+viewer.addEventListener('close',()=>{modeNote.hidden=true;exitScreen().catch(()=>{});});
 function openPhoto(small,largeUrl,n){
  title.textContent='תמונה '+n+' מוגדלת';
  large.alt='תמונה '+n;
