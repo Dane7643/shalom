@@ -22,8 +22,8 @@
 <section class="panel" id="weather" aria-labelledby="weather-title"><header><div><h2 id="weather-title">מזג האוויר בחיפה</h2><a href="https://open-meteo.com/">Open-Meteo</a></div><button class="refresh" type="button" data-refresh="weather">רענון</button></header><p id="degrees" class="temp" hidden></p><p id="conditions" hidden></p><p id="weather-status" class="meta" role="status">טוען מזג אוויר…</p></section>
 </div>
 <section id="live-video" class="live-broadcast" aria-labelledby="live-heading">
- <div class="live-copy"><span class="live-overline"><i aria-hidden="true"></i> שידור חי</span><h2 id="live-heading">חדשות בשידור חי</h2><p>שידורי i24NEWS בעברית דרך ערוץ YouTube הרשמי.</p></div>
- <div class="live-actions"><button id="live-toggle" type="button" aria-expanded="false" aria-controls="live-frame"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8L19 12z"/></svg><span>פתח שידור</span></button><a href="https://www.i24news.co.il/live" target="_blank" rel="noopener noreferrer">פתח באתר i24NEWS <span aria-hidden="true">↗</span></a></div>
+ <div class="live-copy"><span class="live-overline"><i aria-hidden="true"></i> שידור חי</span><h2 id="live-heading">כאן 11 בשידור חי</h2><p>חדשות ותוכניות בזמן אמת, ישירות מאתר כאן.</p></div>
+ <div class="live-actions"><button id="live-toggle" type="button" aria-expanded="false" aria-controls="live-frame"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8L19 12z"/></svg><span>פתח שידור</span></button><a href="https://www.kan.org.il/live/" target="_blank" rel="noopener noreferrer">פתח באתר כאן <span aria-hidden="true">↗</span></a></div>
  <div id="live-frame" class="live-frame" hidden></div>
 </section>
 <section class="site-helper site-chat pro-chat" id="site-helper" aria-labelledby="chat-title">
@@ -126,8 +126,8 @@ liveToggle.addEventListener('click',()=>{
  liveToggle.querySelector('span').textContent=open?'סגור שידור':'פתח שידור';
  if(!open){liveFrame.replaceChildren();liveFrame.hidden=true;return;}
  const videoFrame=document.createElement('iframe');
- videoFrame.title='i24NEWS בעברית: שידור חי';
- videoFrame.src='https://www.youtube.com/embed/live_stream?channel=UCisowXt5wZkp2sR3rFh9lnQ';
+ videoFrame.title='עמוד השידור החי של כאן 11';
+ videoFrame.src='https://www.kan.org.il/live/';
  videoFrame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
  videoFrame.allowFullscreen=true;
  videoFrame.referrerPolicy='strict-origin-when-cross-origin';
