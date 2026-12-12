@@ -1,5 +1,5 @@
 {
-  "name": "shalom-chat1",
+  "name": "shalom-chat",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-11",
   "ai": {
