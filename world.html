@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1730">
+<title>עולם תלת־ממדי | חדשות של המדינה</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f8ff;--muted:#b8c6dc;--line:#344665;--panel:#101f39;--base:#0b1730;--accent:#fbd694}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 30% 0,#223b62,transparent 52%),var(--base);font:16px system-ui,sans-serif}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{cursor:default;opacity:.7}header{border-bottom:1px solid var(--line)}.wrap{width:min(1160px,94%);margin:auto}.bar{min-height:57px;display:flex;align-items:center;justify-content:space-between;gap:.7rem}.brand{font-weight:800;text-decoration:none}.back{color:var(--muted);font-size:.88rem;padding:11px 0}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 13px}.eye{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.1em}.eye::before{content:'◆';margin-inline-end:.46em}h1{margin:1px 0 3px;font-size:clamp(28px,5vw,48px);line-height:1.1}p{margin:0;color:var(--muted);line-height:1.55}.mode{display:flex;gap:7px;flex-wrap:wrap}.btn,.navbtn{border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:44px;padding:7px 12px}.btn:hover,.navbtn:hover{background:#213859}.viewer{position:relative;isolation:isolate;overflow:hidden;border:1px solid #5f7ea0;border-radius:18px;height:clamp(380px,60svh,660px);background:#708fb0;box-shadow:0 17px 50px #0108196e}.viewer canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.viewer canvas:active{cursor:grabbing}.hud{position:absolute;top:12px;right:12px;background:#0c192de8;border:1px solid #94a8c166;border-radius:10px;padding:7px 11px;color:#eef4ff;font-size:.82rem;pointer-events:none}.tools{position:absolute;bottom:10px;left:10px;display:flex;gap:5px;direction:ltr}.navbtn{padding:0;min-width:44px;background:#0c192de8;border-color:#8795a8aa;font-size:19px}.places{margin:12px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.place{display:flex;align-items:center;gap:.65rem;text-align:right}.place span{display:grid;place-items:center;width:23px;height:23px;flex:none;border:1px solid #627697;border-radius:6px;color:var(--accent);font-size:.72rem}.place[aria-pressed=true]{border-color:var(--accent);background:#293950}.hint{font-size:.78rem;padding:2px 0 17px}.fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:22px;background:#101d31}.fallback[hidden]{display:none}
+@media(max-width:540px){.intro{margin-top:16px}.viewer{height:clamp(375px,58svh,520px)}.places{grid-template-columns:1fr 1fr}.place{font-size:.88rem}.hud{right:8px;top:8px}.tools{left:8px;bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">חדשות של המדינה</a><a class="back" href="index.html">חזרה לדף הבית ←</a></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eye">סיור אינטראקטיבי</div><h1>אי הרוחות</h1><p>עולם תלת־ממדי קטן עם טחנת רוח, אגם וחורשת אורנים.</p></div><div class="mode"><button type="button" class="btn" id="night" aria-pressed="false">☾ לילה</button><button type="button" class="btn" id="reset">↺ חזרה להתחלה</button></div></div>
+<section class="viewer" aria-label="תצוגת העולם">
+<canvas id="scene" tabindex="0" aria-label="אי הרוחות בתלת־ממד" aria-describedby="hint"></canvas>
+<div class="hud" id="place-name" aria-live="polite">מבט על האי</div>
+<div class="tools" aria-label="בקרי מצלמה">
+<button type="button" class="navbtn" data-step="left" aria-label="סיבוב שמאלה">←</button><button type="button" class="navbtn" data-step="right" aria-label="סיבוב ימינה">→</button><button type="button" class="navbtn" data-step="out" aria-label="התרחקות">−</button><button type="button" class="navbtn" data-step="in" aria-label="התקרבות">+</button>
+</div>
+<div id="fallback" class="fallback" role="status" hidden><strong>התצוגה התלת־ממדית לא זמינה כרגע.</strong><p>כדאי לנסות לפתוח את העמוד ישירות בספארי או בכרום.</p></div>
+</section>
+<div class="places" aria-label="נקודות לסיור"><button type="button" class="btn place" data-place="0" aria-pressed="true"><span>01</span>מבט על האי</button><button type="button" class="btn place" data-place="1" aria-pressed="false"><span>02</span>טחנת הרוח</button><button type="button" class="btn place" data-place="2" aria-pressed="false"><span>03</span>שפת האגם</button><button type="button" class="btn place" data-place="3" aria-pressed="false"><span>04</span>חורשת האורנים</button></div>
+<p class="hint" id="hint">גררו לסיבוב, צבטו לזום או השתמשו בכפתורים. במקלדת: חיצים, פלוס ומינוס.</p>
+</main>
+<script>
+'use strict';
+(() => {
+const canvas=document.getElementById('scene'),fallback=document.getElementById('fallback'),hud=document.getElementById('place-name'),nightBtn=document.getElementById('night');
+function fail(){fallback.hidden=false;document.querySelectorAll('button').forEach(b=>b.disabled=true);}
+const gl=canvas.getContext('webgl',{alpha:false,antialias:true});if(!gl){fail();return;}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail();},{once:true});
+const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));return sh;};
+const p=gl.createProgram();
+try{
+gl.attachShader(p,compile(gl.VERTEX_SHADER,'attribute vec3 pos;attribute vec3 col;uniform mat4 matrix;uniform vec3 shift;uniform vec3 eye;varying vec3 color;varying float depth;void main(){vec3 world=pos+shift;color=col;depth=distance(eye,world);gl_Position=matrix*vec4(world,1.0);}'));
+gl.attachShader(p,compile(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;varying float depth;uniform vec3 fog;uniform vec3 glow;void main(){gl_FragColor=vec4(mix(color*glow,fog,smoothstep(23.0,70.0,depth)),1.0);}'));
+gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+}catch(_){fail();return;}
+gl.useProgram(p);gl.enable(gl.DEPTH_TEST);
+const loc=Object.fromEntries(['matrix','shift','eye','fog','glow'].map(k=>[k,gl.getUniformLocation(p,k)])),apos=gl.getAttribLocation(p,'pos'),acol=gl.getAttribLocation(p,'col');
+const PI=Math.PI,clamp=(x,a,b)=>Math.min(b,Math.max(x,a)),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=v=>{const r=Math.hypot(...v)||1;return v.map(x=>x/r);},light=norm([-.6,1,.65]);
+function tri(m,a,b,c,hex,bias=0){const f=clamp(.80+.23*dot(norm(cross(sub(b,a),sub(c,a))),light)+bias,.56,1.13),rgb=[16,8,0].map(s=>((hex>>s)&255)/255*f);for(const q of [a,b,c])m.push(...q,...rgb);}
+function quad(m,a,b,c,d,col){tri(m,a,b,c,col);tri(m,a,c,d,col);}
+function box(m,x,y,z,w,h,l,c){const A=[x-w/2,y,z-l/2],B=[x+w/2,y,z-l/2],C=[x+w/2,y,z+l/2],D=[x-w/2,y,z+l/2],a=[A[0],y+h,A[2]],b=[B[0],y+h,B[2]],e=[C[0],y+h,C[2]],d=[D[0],y+h,D[2]];quad(m,a,d,e,b,c);quad(m,A,a,b,B,c);quad(m,B,b,e,C,c);quad(m,C,e,d,D,c);quad(m,D,d,a,A,c);}
+function taper(m,x,y,z,r0,r1,h,n,cols,ry=1){const top=[x,y+h,z],q=(r,k,up)=>[x+r*Math.cos(k*2*PI/n),y+up,z+r*ry*Math.sin(k*2*PI/n)];for(let i=0;i<n;i++){const c=cols[i%cols.length],a=q(r0,i,0),b=q(r0,i+1,0),u=q(r1,i,h),v=q(r1,i+1,h);if(r1){quad(m,a,u,v,b,c);tri(m,top,v,u,cols[0]);}else tri(m,a,top,b,c);}}
+function mound(m,x,y,z,r,h,colors){const n=6;for(let i=0;i<n;i++){const a=i*2*PI/n,b=(i+1)*2*PI/n;tri(m,[x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*.15,y+h,z-r*.24],[x+r*Math.cos(b),y,z+r*Math.sin(b)],colors[i%colors.length]);}}
+let seed=78817;function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
+const mesh=[],blades=[],cloud=[];
+taper(mesh,0,-5,0,1.1,8.9,4.55,15,[0x655477,0x796389,0x695b80,0x504866],.79);
+taper(mesh,0,-.46,0,8.9,9.3,.45,15,[0x749375,0x789d76,0x719878,0x91af87],.79);
+taper(mesh,2.75,.015,2.15,3.0,3.0,.02,23,[0x55c3ce,0x339fb7,0x48b6c8],.69);
+for(let i=0;i<13;i++){let a=rnd()*2*PI,r=Math.sqrt(rnd())*2.62;box(mesh,2.75+r*Math.cos(a),.036,2.15+.67*r*Math.sin(a),.22+rnd()*.53,.008,.032,0x83d8d9);}
+function path(a,b,width){let dx=b[0]-a[0],dz=b[1]-a[1],s=width/Math.hypot(dx,dz)/2;let x=dz*s,z=-dx*s;quad(mesh,[a[0]+x,.016,a[1]+z],[a[0]-x,.016,a[1]-z],[b[0]-x,.016,b[1]-z],[b[0]+x,.016,b[1]+z],0xdbba8b);}
+const walk=[[-4.7,-1.8],[-3.6,.8],[-2.7,2.1],[-1.5,2.7],[-.5,3.8],[.35,4.3],[1.4,4.55],[2.3,4.58]];walk.slice(1).forEach((b,i)=>path(walk[i],b,.57));
+for(let i=0;i<10;i++){let zz=3.4+i*.17;box(mesh,1.85,.073,zz,.74,.09,.14,0x9c6a57);}
+for(const x of [1.49,2.21]) for(const z of [3.42,4.81])box(mesh,x,.04,z,.09,.36,.09,0x694e46);
+for(let i=0;i<17;i++){const x=-.7+rnd()*7.4,z=-5.7+rnd()*4.45;if((x-1)**2+z*z>41)continue;const h=.8+rnd()*1.8; taper(mesh,x,.02,z,h*.065,h*.055,h*.31,5,[0x765b59]);taper(mesh,x,.16+h*.12,z,h*.28,0,h*.69,6,[0x356e64,0x4e8d68,0x619773]);taper(mesh,x,.26+h*.39,z,h*.22,0,h*.62,6,[0x448774,0x68a37e]);}
+for(let i=0;i<15;i++){let a=rnd()*2*PI,r=6.3+rnd()*2.3,x=r*Math.cos(a),z=r*.69*Math.sin(a);mound(mesh,x,.01,z,.23+rnd()*.46,.18+rnd()*.34,[0x87959d,0x99a3a4,0x647c85]);}
+for(let i=0;i<11;i++){let a=PI*.85+i*.23,x=2.75+3.02*Math.cos(a),z=2.15+2.08*Math.sin(a);if(x*x+z*z>61)continue;box(mesh,x,.025,z,.045,.23,.049,0xa8b674);}
+const mx=-4.9,mz=-2.3;
+taper(mesh,mx,.018,mz,1.03,.70,2.56,10,[0xf0dcbe,0xd5b694,0xeac5a2]);
+taper(mesh,mx,2.56,mz,.94,0,.83,10,[0xc76652,0xa74951,0xd27b59]);
+box(mesh,mx,.015,mz+.87,.40,.88,.15,0x5b4652);
+box(mesh,mx+.10,1.36,mz+.77,.34,.32,.21,0x69565a);
+box(mesh,mx+.10,1.40,mz+.894,.20,.22,.024,0xfad795);
+box(mesh,-3.12,.02,-3.07,1.08,.82,.87,0xd4a27b);
+const roofZ=-3.58, farZ=-2.56;quad(mesh,[-3.8,.8,roofZ],[-3.8,.8,farZ],[-3.12,1.18,farZ],[-3.12,1.18,roofZ],0xad6a74);
+quad(mesh,[-3.12,1.18,roofZ],[-3.12,1.18,farZ],[-2.45,.8,farZ],[-2.45,.8,roofZ],0x92586d);
+const hub=[mx,1.98,mz+1.07];box(mesh,hub[0],hub[1]-.1,hub[2],.27,.20,.19,0x6b504c);
+function wind(t){blades.length=0;for(let k=0;k<4;k++){const a=k*PI/2+t;const q=(u,v)=>[hub[0]+u*Math.cos(a)-v*Math.sin(a),hub[1]+u*Math.sin(a)+v*Math.cos(a),hub[2]+.12];quad(blades,q(.10,-.052),q(1.31,-.052),q(1.31,.052),q(.10,.052),0x6c4b4d);quad(blades,q(.40,.057),q(1.30,.057),q(1.24,.29),q(.46,.24),0xffe8b0);}}
+const cloudCenters=[[11,-2,5],[-15,-3,3],[0,-4.6,-12],[9,6,-12],[-12,4,-13]];
+for(const [x,y,z] of cloudCenters)for(let i=0;i<3;i++)mound(cloud,x+i*1.18,y+rnd()*.44,z+rnd(),1.3+rnd(),.50+rnd()*.58,[0xd9e9f4,0xc7ddeb,0xe1ecf4]);
+function buf(m){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m),gl.STATIC_DRAW);return b;}
+const terrain=buf(mesh),cloudBuf=buf(cloud),moving=gl.createBuffer();
+function draw(b,size){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(apos);gl.vertexAttribPointer(apos,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(acol);gl.vertexAttribPointer(acol,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,size/6);}
+function mul(a,b){const r=new Float32Array(16);for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)r[j*4+i]+=a[k*4+i]*b[j*4+k];return r;}
+function camera(eye,at,aspect){const z=norm(sub(eye,at)),x=norm(cross([0,1,0],z)),y=cross(z,x),view=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1],f=1/Math.tan(PI*53/360),n=.1,far=110;return mul([f/aspect,0,0,0,0,f,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0],view);}
+const views=[[.33,.51,27,[0,-.65,0]],[-.15,.34,9.4,[mx,.75,mz]],[.67,.42,10,[2.5,.10,2.4]],[1.13,.49,11,[3.2,.65,-3.25]]];
+const buttons=[...document.querySelectorAll('[data-place]')];let th=views[0][0],ph=views[0][1],ds=views[0][2],at=[...views[0][3]],goal=[...views[0]],night=false,level=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i){const v=views[i];goal=[th+Math.atan2(Math.sin(v[0]-th),Math.cos(v[0]-th)),v[1],v[2],[...v[3]]];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));hud.textContent=buttons[i].lastChild.textContent.trim();}
+function orbit(x,y){goal[0]-=x*.007;goal[1]=clamp(goal[1]+y*.005,.12,1.13);}
+function zoom(x){goal[2]=clamp(goal[2]*x,6.2,34);}
+function step(dir){if(dir==='left')orbit(-48,0);if(dir==='right')orbit(48,0);if(dir==='up')orbit(0,-32);if(dir==='down')orbit(0,32);if(dir==='in')zoom(.83);if(dir==='out')zoom(1.21);}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+document.getElementById('reset').addEventListener('click',()=>go(0));
+nightBtn.addEventListener('click',()=>{night=!night;nightBtn.setAttribute('aria-pressed',String(night));nightBtn.textContent=night?'☀ יום':'☾ לילה';});
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>step(b.dataset.step)));
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-250,250)*.0015));},{passive:false});
+canvas.addEventListener('keydown',e=>{const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'in','=':'in','-':'out'}[e.key];if(k){e.preventDefault();step(k);}});
+const pointers=new Map(),gap=()=>{const [a,b]=[...pointers.values()];return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;};
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);});
+canvas.addEventListener('pointermove',e=>{const prev=pointers.get(e.pointerId);if(!prev)return;const before=gap();pointers.set(e.pointerId,[e.clientX,e.clientY]);const now=gap();if(before&&now)zoom(before/now);else if(pointers.size===1)orbit(e.clientX-prev[0],e.clientY-prev[1]);});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>pointers.delete(e.pointerId));
+let last=0;
+function render(ms){if(!fallback.hidden)return;const delta=last?Math.min(60,ms-last):16;last=ms;const f=reduced?1:1-Math.exp(-delta/104),f2=reduced?1:1-Math.exp(-delta/165);
+th+=(goal[0]-th)*f;ph+=(goal[1]-ph)*f;ds+=(goal[2]-ds)*f;at=at.map((v,i)=>v+(goal[3][i]-v)*f2);level+=((night?1:0)-level)*f2;
+const ratio=Math.min(devicePixelRatio||1,1.65),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+gl.viewport(0,0,w,h);
+const fog=[.53-.45*level,.70-.57*level,.84-.62*level];gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const eye=[at[0]+Math.sin(th)*Math.cos(ph)*ds,at[1]+Math.sin(ph)*ds,at[2]+Math.cos(th)*Math.cos(ph)*ds];
+gl.uniformMatrix4fv(loc.matrix,false,camera(eye,at,w/h));gl.uniform3fv(loc.eye,eye);gl.uniform3fv(loc.fog,fog);gl.uniform3f(loc.glow,1-.51*level,1-.40*level,1-.22*level);
+gl.uniform3f(loc.shift,0,0,0);draw(terrain,mesh.length);
+wind(reduced?.09:ms*.00057);gl.bindBuffer(gl.ARRAY_BUFFER,moving);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(blades),gl.DYNAMIC_DRAW);draw(moving,blades.length);
+gl.uniform3f(loc.shift,reduced?0:Math.sin(ms*.00022)*.62,0,0);draw(cloudBuf,cloud.length);
+canvas.dataset.ready='true';requestAnimationFrame(render);}
+requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
