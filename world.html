@@ -2,27 +2,46 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b1730">
-<title>עולם תלת־ממדי | חדשות של המדינה</title>
+<title>אי השלווה | חדשות של המדינה</title>
 <style>
 :root{color-scheme:dark;--ink:#f6f8ff;--muted:#b8c6dc;--line:#344665;--panel:#101f39;--base:#0b1730;--accent:#fbd694}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 30% 0,#223b62,transparent 52%),var(--base);font:16px system-ui,sans-serif}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{cursor:default;opacity:.7}header{border-bottom:1px solid var(--line)}.wrap{width:min(1160px,94%);margin:auto}.bar{min-height:57px;display:flex;align-items:center;justify-content:space-between;gap:.7rem}.brand{font-weight:800;text-decoration:none}.back{color:var(--muted);font-size:.88rem;padding:11px 0}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 13px}.eye{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.1em}.eye::before{content:'◆';margin-inline-end:.46em}h1{margin:1px 0 3px;font-size:clamp(28px,5vw,48px);line-height:1.1}p{margin:0;color:var(--muted);line-height:1.55}.mode{display:flex;gap:7px;flex-wrap:wrap}.btn,.navbtn{border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:44px;padding:7px 12px}.btn:hover,.navbtn:hover{background:#213859}.viewer{position:relative;isolation:isolate;overflow:hidden;border:1px solid #5f7ea0;border-radius:18px;height:clamp(380px,60svh,660px);background:#708fb0;box-shadow:0 17px 50px #0108196e}.viewer canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.viewer canvas:active{cursor:grabbing}.hud{position:absolute;top:12px;right:12px;background:#0c192de8;border:1px solid #94a8c166;border-radius:10px;padding:7px 11px;color:#eef4ff;font-size:.82rem;pointer-events:none}.tools{position:absolute;bottom:10px;left:10px;display:flex;gap:5px;direction:ltr}.navbtn{padding:0;min-width:44px;background:#0c192de8;border-color:#8795a8aa;font-size:19px}.places{margin:12px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.place{display:flex;align-items:center;gap:.65rem;text-align:right}.place span{display:grid;place-items:center;width:23px;height:23px;flex:none;border:1px solid #627697;border-radius:6px;color:var(--accent);font-size:.72rem}.place[aria-pressed=true]{border-color:var(--accent);background:#293950}.hint{font-size:.78rem;padding:2px 0 17px}.fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:22px;background:#101d31}.fallback[hidden]{display:none}
 @media(max-width:540px){.intro{margin-top:16px}.viewer{height:clamp(375px,58svh,520px)}.places{grid-template-columns:1fr 1fr}.place{font-size:.88rem}.hud{right:8px;top:8px}.tools{left:8px;bottom:8px}}
+
+.viewer{height:clamp(409px,62svh,690px)}
+.intro .eye{color:#f3d0a0}
+.gamebar{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 9px;font-size:.81rem;color:#cbd9ea}
+.gamebar strong{color:#f6dfb6;font-weight:700}
+.gamebar span:not(:first-child){border-inline-start:1px solid #597391;padding-inline-start:13px}
+.controlshade{position:absolute;inset:auto 0 0;height:122px;pointer-events:none;background:linear-gradient(transparent,#0612254f)}
+.walkpad{direction:ltr;display:grid;grid-template:42px 42px / repeat(3,42px);gap:3px;position:absolute;right:11px;bottom:11px;touch-action:none;user-select:none;-webkit-user-select:none}
+.walkpad .navbtn{min-width:0;min-height:0;touch-action:none;-webkit-touch-callout:none}
+.walkpad [data-walk=n]{grid-area:1/2}.walkpad [data-walk=w]{grid-area:2/1}.walkpad [data-walk=s]{grid-area:2/2}.walkpad [data-walk=e]{grid-area:2/3}
+.walkpad button[data-hold]{background:#345e79;border-color:#fbd694}
+#act{position:absolute;right:151px;bottom:11px;color:#f8e7c2;min-height:43px;background:#0b1b30ec;border-color:#b79b6e;max-width:158px;text-align:right}
+#act[hidden]{display:none}
+.focusgame{border-color:#b79b6e;color:#f8e7c2}
+.places{grid-template-columns:repeat(6,minmax(0,1fr))}.place{font-size:.85rem;padding:6px 8px;gap:.33rem}
+.note{min-height:1.55em;color:#f8deaa;font-size:.86rem;margin:8px 0 2px}
+@media(max-width:780px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.viewer{height:clamp(390px,60svh,520px)}.walkpad{right:7px;bottom:8px;grid-template:42px 42px / repeat(3,42px)}#act{right:7px;bottom:104px;max-width:64%;}.tools{flex-wrap:wrap;max-width:100px}.navbtn{min-width:42px}.place span{width:19px;height:19px}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="index.html">חדשות של המדינה</a><a class="back" href="index.html">חזרה לדף הבית ←</a></div></header>
 <main class="wrap">
-<div class="intro"><div><div class="eye">סיור אינטראקטיבי</div><h1>אי הרוחות</h1><p>עולם תלת־ממדי קטן עם טחנת רוח, אגם וחורשת אורנים.</p></div><div class="mode"><button type="button" class="btn" id="night" aria-pressed="false">☾ לילה</button><button type="button" class="btn" id="reset">↺ חזרה להתחלה</button></div></div>
-<section class="viewer" aria-label="תצוגת העולם">
-<canvas id="scene" tabindex="0" aria-label="אי הרוחות בתלת־ממד" aria-describedby="hint"></canvas>
-<div class="hud" id="place-name" aria-live="polite">מבט על האי</div>
-<div class="tools" aria-label="בקרי מצלמה">
+<div class="intro"><div><div class="eye">סיור אינטראקטיבי</div><h1>אי השלווה</h1><p>טיילו בכפר, אספו פרי במטע וחזרו הביתה כשהכוכבים יוצאים.</p></div><div class="mode"><button type="button" class="btn focusgame" id="follow" aria-pressed="true">♟ עקוב אחרי הדמות</button><button type="button" class="btn" id="night" aria-pressed="false">☾ לילה</button><button type="button" class="btn" id="reset">↺ חזרה להתחלה</button></div></div>
+<div class="gamebar" aria-label="מצב הדמות"><span>הדמות: <strong id="hero-name">נורי</strong></span><span id="day">יום 1</span><span id="fruit">פרי בסל: 0</span><span id="save-note">נשמר במכשיר הזה</span></div><section class="viewer" aria-label="תצוגת העולם">
+<canvas id="scene" tabindex="0" aria-label="אי השלווה בתלת־ממד" aria-describedby="hint"></canvas>
+<div class="hud" id="place-name" aria-live="polite">ליד הבית</div>
+<div class="controlshade"></div><div class="walkpad" aria-label="כפתורי הליכה"><button type="button" class="navbtn" data-walk="n" aria-label="ללכת קדימה">↑</button><button type="button" class="navbtn" data-walk="w" aria-label="ללכת שמאלה">←</button><button type="button" class="navbtn" data-walk="s" aria-label="ללכת אחורה">↓</button><button type="button" class="navbtn" data-walk="e" aria-label="ללכת ימינה">→</button></div><button type="button" class="btn" id="act" hidden></button><div class="tools" aria-label="בקרי מצלמה">
 <button type="button" class="navbtn" data-step="left" aria-label="סיבוב שמאלה">←</button><button type="button" class="navbtn" data-step="right" aria-label="סיבוב ימינה">→</button><button type="button" class="navbtn" data-step="out" aria-label="התרחקות">−</button><button type="button" class="navbtn" data-step="in" aria-label="התקרבות">+</button>
 </div>
 <div id="fallback" class="fallback" role="status" hidden><strong>התצוגה התלת־ממדית לא זמינה כרגע.</strong><p>כדאי לנסות לפתוח את העמוד ישירות בספארי או בכרום.</p></div>
 </section>
-<div class="places" aria-label="נקודות לסיור"><button type="button" class="btn place" data-place="0" aria-pressed="true"><span>01</span>מבט על האי</button><button type="button" class="btn place" data-place="1" aria-pressed="false"><span>02</span>טחנת הרוח</button><button type="button" class="btn place" data-place="2" aria-pressed="false"><span>03</span>שפת האגם</button><button type="button" class="btn place" data-place="3" aria-pressed="false"><span>04</span>חורשת האורנים</button></div>
-<p class="hint" id="hint">גררו לסיבוב, צבטו לזום או השתמשו בכפתורים. במקלדת: חיצים, פלוס ומינוס.</p>
+<div class="places" aria-label="נקודות לסיור"><button type="button" class="btn place" data-place="0" aria-pressed="false"><span>01</span>כל האי</button><button type="button" class="btn place" data-place="1" aria-pressed="false"><span>02</span>טחנת הרוח</button><button type="button" class="btn place" data-place="2" aria-pressed="false"><span>03</span>שפת האגם</button><button type="button" class="btn place" data-place="3" aria-pressed="false"><span>04</span>בית נורי</button><button type="button" class="btn place" data-place="4" aria-pressed="false"><span>05</span>המטע</button><button type="button" class="btn place" data-place="5" aria-pressed="false"><span>06</span>תצפית הצוק</button></div>
+<p class="note" id="story" aria-live="polite">נורי ליד הבית. הכפתורים מימין מזיזים את הדמות.</p>
+<p class="hint" id="hint">הליכה: כפתורי החיצים במסך, או חיצים ו־WASD במקלדת אחרי לחיצה על האי. גררו לסיבוב המצלמה; E מפעיל פעולה ליד הדמות.</p>
 </main>
 <script>
 'use strict';
@@ -38,8 +57,8 @@ function taper(m,x,y,z,r0,r1,h,n,cols,ry=1){const top=[x,y+h,z],q=(r,k,up)=>[x+r
 function mound(m,x,y,z,r,h,colors){const n=6;for(let i=0;i<n;i++){const a=i*2*PI/n,b=(i+1)*2*PI/n;tri(m,[x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*.15,y+h,z-r*.24],[x+r*Math.cos(b),y,z+r*Math.sin(b)],colors[i%colors.length]);}}
 let seed=78817;function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;}
 const mesh=[],blades=[],cloud=[];
-taper(mesh,0,-6.35,0,1.32,8.9,5.90,15,[0x655477,0x796389,0x695b80,0x504866],.79);
-taper(mesh,0,-.46,0,8.9,9.3,.45,15,[0x749375,0x789d76,0x719878,0x91af87],.79);
+taper(mesh,0,-8.55,0,2.8,15.7,8.10,25,[0x655477,0x796389,0x695b80,0x504866],.81);
+taper(mesh,0,-.46,0,15.7,16.1,.45,25,[0x819e72,0x97ab77,0x759678,0x91af87],.81);
 taper(mesh,2.75,.015,2.15,3.0,3.0,.02,23,[0x55c3ce,0x339fb7,0x48b6c8],.69);
 for(let i=0;i<13;i++){let a=rnd()*2*PI,r=Math.sqrt(rnd())*2.62;box(mesh,2.75+r*Math.cos(a),.036,2.15+.67*r*Math.sin(a),.22+rnd()*.53,.008,.032,0x83d8d9);}
 function path(a,b,width){let dx=b[0]-a[0],dz=b[1]-a[1],s=width/Math.hypot(dx,dz)/2;let x=dz*s,z=-dx*s;quad(mesh,[a[0]+x,.016,a[1]+z],[a[0]-x,.016,a[1]-z],[b[0]-x,.016,b[1]-z],[b[0]+x,.016,b[1]+z],0xdbba8b);}
@@ -60,6 +79,39 @@ const roofZ=-3.58, farZ=-2.56;quad(mesh,[-3.8,.8,roofZ],[-3.8,.8,farZ],[-3.12,1.
 quad(mesh,[-3.12,1.18,roofZ],[-3.12,1.18,farZ],[-2.45,.8,farZ],[-2.45,.8,roofZ],0x92586d);
 const hub=[mx,1.98,mz+1.07];box(mesh,hub[0],hub[1]-.1,hub[2],.27,.20,.19,0x6b504c);
 function wind(t){blades.length=0;for(let k=0;k<4;k++){const a=k*PI/2+t;const q=(u,v)=>[hub[0]+u*Math.cos(a)-v*Math.sin(a),hub[1]+u*Math.sin(a)+v*Math.cos(a),hub[2]+.12];quad(blades,q(.10,-.052),q(1.31,-.052),q(1.31,.052),q(.10,.052),0x6c4b4d);quad(blades,q(.40,.057),q(1.30,.057),q(1.24,.29),q(.46,.24),0xffe8b0);}}
+// Extra coastline, village and orchard: all coordinates are walkable world units.
+const house=[-10.5,4.2],orchard=[6.6,-7.0],lookout=[11.65,3.45],camp=[-5.6,8.0],spawn=[-8.5,4.2],fish=[1.85,4.68];
+function hut(x,z,w,l,roof,wall){
+ const side=w*.5,A=[x-side,1.25,z-l*.6],B=[x-side,1.25,z+l*.6],C=[x,2.04,z+l*.6],D=[x,2.04,z-l*.6];
+ box(mesh,x,.01,z,w,1.25,l,wall);quad(mesh,A,B,C,D,roof);quad(mesh,D,C,[x+side,1.25,z+l*.6],[x+side,1.25,z-l*.6],roof);tri(mesh,B,[x+side,1.25,z+l*.6],C,wall);
+ box(mesh,x-.20,.03,z+l*.51,.39,.81,.095,0x6a494e);box(mesh,x+.59,.67,z+l*.51,.41,.35,.11,0xffd18a);box(mesh,x+.59,.67,z+l*.573,.05,.35,.015,0x936a57);
+ box(mesh,x,.028,z+l*.63,w*.88,.12,.41,0xa98c6e);box(mesh,x-.45,1.54,z-.35,.26,.52,.25,0x756271);
+}
+hut(house[0],house[1],2.40,1.68,0xc16e5d,0xe3bf98);hut(-10.9,-1.25,1.6,1.27,0x7788a1,0xd7b48d);
+const roads=[
+ [[-11,5.5],[-9.3,5.3],[-7.15,4.06],[-5.1,3.05],[-2.7,2.1]],
+ [[-10.9,-.2],[-9,-.4],[-7.2,-.6],[-5.35,-.65],[-4.2,.1]],
+ [[-.55,3.82],[-3.6,5.25],[-4.7,6.5],[-5.6,8]],
+ [[2.28,4.56],[4.4,5.75],[6.2,5.07],[8.15,4.1],[11.65,3.45]],
+ [[8.15,4.1],[8.65,2.2],[7.5,.3],[7.8,-2],[7.2,-4.1],[6.6,-7]]
+];for(const r of roads)r.slice(1).forEach((b,i)=>path(r[i],b,.57));
+function fruitTree(x,z){
+ taper(mesh,x,.015,z,.13,.092,1.17,6,[0x8b6d58,0x6c534a]);mound(mesh,x,1.02,z,.87,.85,[0x57836a,0x739a66,0x5b9b70]);mound(mesh,x+.15,1.15,z-.13,.68,.94,[0x66986b,0x8aac70]);
+ for(let j=0;j<5;j++){const a=j*PI*.4;box(mesh,x+.55*Math.cos(a),1.20+(j%3)*.12,z+.55*Math.sin(a),.11,.15,.13,0xe17a67);}
+}
+for(let k=0;k<8;k++)fruitTree(orchard[0]+(k%4-1.5)*1.30,orchard[1]+(k<4?-.96:.68));
+for(let i=0;i<28;i++){const a=rnd()*PI*2,r=10.3+rnd()*4.8,x=r*Math.cos(a),z=r*.8*Math.sin(a);
+ if(Math.hypot(x-house[0],z-house[1])<2||Math.hypot(x-orchard[0],z-orchard[1])<3||Math.hypot(x-lookout[0],z-lookout[1])<2.5)continue;
+ const h=.75+rnd()*2.45; taper(mesh,x,.025,z,h*.065,h*.05,h*.32,5,[0x785e53]);taper(mesh,x,.13+h*.14,z,h*.30,0,h*.71,6,[0x417b64,0x56886a,0x669775]);taper(mesh,x,.21+h*.4,z,h*.24,0,h*.62,6,[0x4c886d,0x6da078]);
+}
+for(let i=0;i<42;i++){let x=-11.4+rnd()*23,z=-8.8+rnd()*18;if(Math.hypot(x,z*1.24)>15.1||(x>-.3&&x<5.8&&z>.1&&z<4.35))continue;const h=.10+rnd()*.26;
+ box(mesh,x,.011,z,.028,h,.029,0x9caf7f);box(mesh,x,h,z,.069,.052,.065,i%2?0xc98bb3:0xeccc8a);
+}
+for(let k=0;k<7;k++){const a=k*2*PI/7;box(mesh,camp[0]+.52*Math.cos(a),.025,camp[1]+.52*Math.sin(a),.18,.17,.19,0xa49a9f);}
+box(mesh,camp[0],.03,camp[1],.47,.12,.21,0x815650);
+for(const z of [lookout[1]-.42,lookout[1]+.42]){box(mesh,lookout[0],.02,z,.18,.38,1.17,0x855b56);}
+box(mesh,lookout[0],.4,lookout[1],.46,.085,1.28,0xac7f61);
+for(const x of [-13.5,11.9,13.0])mound(mesh,x,.02,-5.25,1.25,.91,[0x9e9a9f,0x808d94,0x8c8f9c]);
 const cloudCenters=[[11,-2,5],[-15,-3,3],[0,-4.6,-12],[9,6,-12],[-12,4,-13]];
 for(const [x,y,z] of cloudCenters)for(let i=0;i<3;i++)mound(cloud,x+i*1.18,y+rnd()*.44,z+rnd(),1.3+rnd(),.50+rnd()*.58,[0xd9e9f4,0xc7ddeb,0xe1ecf4]);
 function triangles(m){const out=[];for(let i=0;i<m.length;i+=18){let coords=Array.from({length:3},(_,j)=>m.slice(i+j*6,i+j*6+3));const rgb=m.slice(i+3,i+6);out.push({coords,rgb});}return out;}
@@ -67,7 +119,7 @@ const land=triangles(mesh), clouds=triangles(cloud),under=[],islandTop=[],surfac
 for(const part of land){const heights=part.coords.map(q=>q[1]);const low=Math.min(...heights),high=Math.max(...heights);if(high<0&&high-low<.00001&&high>-.1)islandTop.push(part);else if(low<0||high===0)under.push(part);else if(high-low<.00001&&high<=.043)surface.push(part);else structures.push(part);}
 surface.sort((a,b)=>a.coords[0][1]-b.coords[0][1]);
 const starchart=Array.from({length:74},()=>[rnd(),rnd()*.78,rnd()]);
-function frame3d(w,h,eye,at,time,level){
+function frame3d(w,h,eye,at,time,level,actors){
  const sky=[[96,139,186],[188,211,224]],dark=[[13,25,57],[50,72,117]],mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),css=a=>'rgb('+a.join(',')+')';
  const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,css(mix(sky[0],dark[0],level)));bg.addColorStop(1,css(mix(sky[1],dark[1],level)));ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
  if(level>.015){for(const [u,v,r] of starchart){ctx.fillStyle='rgba(232,241,254,'+(level*(.28+.68*r))+')';ctx.fillRect(u*w,v*h,1+r*1.5,1+r*1.5);}}
@@ -84,31 +136,128 @@ function frame3d(w,h,eye,at,time,level){
  }
  function draw(data,sort=true,shift=null,cloudPart=false){const faces=data.map(k=>polygon(k,shift,cloudPart)).filter(Boolean);if(sort)faces.sort((a,b)=>b.depth-a.depth);for(const p of faces){ctx.beginPath();ctx.moveTo(...p.projected[0]);for(const v of p.projected.slice(1))ctx.lineTo(...v);ctx.closePath();ctx.fillStyle=ctx.strokeStyle=p.col;ctx.lineWidth=.8;ctx.fill();ctx.stroke();}}
  draw(clouds,true,offset,true);draw(under);draw(islandTop,false);draw(surface,false);
- wind(reduced?.09:time*.00057);draw(structures.concat(triangles(blades)));
+ wind(reduced?.09:time*.00057);draw(structures.concat(triangles(blades),triangles(actors)));
 }
-const views=[[.33,.51,27,[0,-.65,0]],[-.15,.34,9.4,[mx,.75,mz]],[.67,.42,10,[2.5,.10,2.4]],[1.13,.49,11,[3.2,.65,-3.25]]];
-const buttons=[...document.querySelectorAll('[data-place]')];let th=views[0][0],ph=views[0][1],ds=views[0][2],at=[...views[0][3]],goal=[...views[0]],night=false,level=0;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function go(i){const v=views[i];goal=[th+Math.atan2(Math.sin(v[0]-th),Math.cos(v[0]-th)),v[1],v[2],[...v[3]]];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));hud.textContent=buttons[i].lastChild.textContent.trim();}
-function orbit(x,y){goal[0]-=x*.007;goal[1]=clamp(goal[1]+y*.005,.12,1.13);}
-function zoom(x){goal[2]=clamp(goal[2]*x,6.2,34);}
-function step(dir){if(dir==='left')orbit(-48,0);if(dir==='right')orbit(48,0);if(dir==='up')orbit(0,-32);if(dir==='down')orbit(0,32);if(dir==='in')zoom(.83);if(dir==='out')zoom(1.21);}
-buttons.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+const views=[[.31,.62,44,[0,-1.2,0]],[-.15,.34,9.4,[mx,.75,mz]],[.73,.43,11,[2.5,.10,2.4]],[-.27,.43,10.2,[house[0]+.7,.65,house[1]]],[.59,.41,11,[orchard[0],.6,orchard[1]]],[1.27,.49,10,[lookout[0]-.8,.43,lookout[1]]]];
+const buttons=[...document.querySelectorAll('[data-place]')], followBtn=document.getElementById('follow'),act=document.getElementById('act'),story=document.getElementById('story'),saveNote=document.getElementById('save-note'),contextInfo=document.querySelector('.viewer');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,key='shalom-island-v2';
+const player={x:spawn[0],z:spawn[1],dir:-1.1,phase:0,walk:0,day:1,fruit:0,picked:false,rest:false};
+const dist=(x,z,q)=>Math.hypot(x-q[0],z-q[1]);
+function walkable(x,z){
+ if((x/15.32)**2+(z/12.55)**2>1)return false;
+ const pond=((x-2.75)/3.12)**2+((z-2.15)/2.15)**2<1;
+ if(pond&&!(Math.abs(x-1.85)<.30&&z>3.49))return false;
+ if(dist(x,z,[mx,mz])<1.06||dist(x,z,camp)<.67)return false;
+ if(Math.abs(x-house[0])<1.26&&Math.abs(z-house[1])<1.0)return false;
+ if(Math.abs(x+3.12)<.58&&Math.abs(z+3.07)<.50)return false;
+ if(Math.abs(x+10.9)<.88&&Math.abs(z+1.25)<.72)return false;
+ return true;
+}
+let night=false,storageOK=true;
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');
+ if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.z)&&walkable(saved.x,saved.z)){
+  player.x=saved.x;player.z=saved.z;player.dir=Number.isFinite(saved.dir)?saved.dir:player.dir;
+  player.day=clamp(Math.floor(saved.day)||1,1,9999);player.fruit=clamp(Math.floor(saved.fruit)||0,0,999);player.picked=saved.picked===true;night=saved.night===true;
+  story.textContent='נורי מחכה לך במקום שבו עצרת בפעם הקודמת.';
+ }}catch(_){storageOK=false;saveNote.textContent='שמירה אינה זמינה בדפדפן הזה';}
+let th=.42,ph=.51,ds=10,at=[player.x,.55,player.z],goal=[th,ph,ds,[...at]],level=night?1:0,following=true,selected=-1,nearObject='',lastSave=0,dirty=false;
+function syncHud(){document.getElementById('day').textContent='יום '+player.day;document.getElementById('fruit').textContent='פרי בסל: '+player.fruit;nightBtn.setAttribute('aria-pressed',String(night));nightBtn.textContent=night?'☀ יום':'☾ לילה';}
+function save(){if(!storageOK)return;try{const {x,z,dir,day,fruit,picked}=player;localStorage.setItem(key,JSON.stringify({x,z,dir,day,fruit,picked,night}));dirty=false;}catch(_){storageOK=false;saveNote.textContent='שמירה אינה זמינה בדפדפן הזה';}}
+syncHud();
+function mark(i){selected=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));followBtn.setAttribute('aria-pressed',String(following));}
+function go(i){following=false;const v=views[i],t=v[0];goal=[th+Math.atan2(Math.sin(t-th),Math.cos(t-th)),v[1],v[2],[...v[3]]];mark(i);hud.textContent=buttons[i].lastChild.textContent.trim();act.hidden=true;}
+function follow(){if(!following){goal=[th,.51,10,[player.x,.55,player.z]];}following=true;mark(-1);locate();}
+const spots=[
+ {id:'home',q:house,reach:2.28,action:'לישון עד הבוקר',name:'ליד בית נורי'},
+ {id:'orchard',q:orchard,reach:2.98,action:'לקטוף פרי',name:'במטע'},
+ {id:'camp',q:camp,reach:1.8,action:'לנוח ליד המדורה',name:'במדורה'},
+ {id:'look',q:lookout,reach:1.8,action:'להתבונן בנוף',name:'בתצפית'},
+ {id:'dock',q:fish,reach:1.28,action:'לנוח ליד המים',name:'בשפת האגם'}
+];
+function locate(){if(!following)return;const s=spots.filter(o=>dist(player.x,player.z,o.q)<o.reach).sort((a,b)=>dist(player.x,player.z,a.q)-dist(player.x,player.z,b.q))[0];
+ const next=s?.id||'';if(next!==nearObject||act.hidden===Boolean(s)){nearObject=next;act.hidden=!s;if(s)act.textContent=s.id==='orchard'&&player.picked?'המטע כבר נקטף היום':s.action;}
+ const caption=s?.name||'עם נורי בשביל';if(hud.textContent!==caption)hud.textContent=caption;
+}
+function interact(){if(!following)return;locate();const s=spots.find(o=>o.id===nearObject);if(!s)return;
+ if(s.id==='home'){player.day++;player.picked=false;player.rest=false;night=false;story.textContent='בוקר טוב! נורי נח, והפרי במטע התחדש.';}
+ if(s.id==='orchard'){if(!player.picked){player.picked=true;player.fruit++;story.textContent='נורי קטף פרי והוסיף אותו לסל.';}else story.textContent='כבר נקטף פרי היום. הוא יתחדש אחרי שינה בבית.';}
+ if(s.id==='camp'||s.id==='dock'){player.rest=!player.rest;story.textContent=player.rest?(s.id==='camp'?'נורי נח ליד המדורה.':'נורי יושב בשקט ליד המים.'):'נורי קם ומוכן להמשיך.';}
+ if(s.id==='look'){go(5);story.textContent='זה הנוף מהצוק. לחצו על ״עקוב אחרי הדמות״ כדי לחזור לנורי.';}
+ syncHud();nearObject='';locate();save();
+}
+const movingKeys=new Set(),held=new Map(),pressTick={};
+function orbit(x,y){goal[0]-=x*.007;goal[1]=clamp(goal[1]+y*.005,.12,1.14);}
+function zoom(x){goal[2]=clamp(goal[2]*x,5.4,58);}
+function step(dir){if(dir==='left')orbit(-48,0);if(dir==='right')orbit(48,0);if(dir==='in')zoom(.83);if(dir==='out')zoom(1.21);}
+function simulate(delta,ms){
+ const dirs=new Set([...movingKeys,...held.values()].map(v=>typeof v==='string'?v:v.dir));for(const [d,until] of Object.entries(pressTick))if(until>ms)dirs.add(d);
+ const sideways=Number(dirs.has('e'))-Number(dirs.has('w')),ahead=Number(dirs.has('n'))-Number(dirs.has('s'));let walking=false;
+ if(sideways||ahead){if(!following)follow();player.rest=false;const len=Math.hypot(sideways,ahead),speed=delta*.0037,lenx=(sideways*Math.cos(th)-ahead*Math.sin(th))/len,lenz=(-sideways*Math.sin(th)-ahead*Math.cos(th))/len;
+  const x=player.x+lenx*speed,z=player.z+lenz*speed;
+  if(walkable(x,player.z)){player.x=x;walking=true;}if(walkable(player.x,z)){player.z=z;walking=true;}
+  player.dir=Math.atan2(lenx,lenz);if(walking){player.phase+=delta*.013;dirty=true;}
+ }
+ player.walk+=((walking?1:0)-player.walk)*.21;
+ if(following){goal[3]=[player.x,.57,player.z];locate();}
+ if(dirty&&ms-lastSave>680){lastSave=ms;save();}
+ // DOM coordinates also make the walking controls verifiable without reading saved records.
+ if(walking)contextInfo.dataset.position=player.x.toFixed(2)+','+player.z.toFixed(2);
+}
+contextInfo.dataset.position=player.x.toFixed(2)+','+player.z.toFixed(2);
+function scenery(t){const h=[],mesh2=[];const x=player.x,z=player.z,ang=player.dir,st=reduced?0:Math.sin(player.phase)*player.walk;
+ const bob=(reduced?0:Math.abs(Math.sin(player.phase))*player.walk*.059)-(player.rest?.29:0),cap=0xffdcac;
+ const shade=m=>taper(m,x,.022,z,.34,.34,.001,10,[0x557763],.70);shade(mesh2);
+ function body(y,l,w,hh,z2,c){box(h,l,y+bob,z2,w,hh,.01,c);}
+ box(h,0,.46+bob,0,.46,.51,.30,0x278c91);box(h,0,.52+bob,-.205,.34,.34,.20,0xb87358);
+ box(h,0,.86+bob,0,.17,.13,.18,0xb77f63);
+ box(h,0,.94+bob,.016,.29,.29,.29,0xe3b48b);
+ box(h,0,1.18+bob,-.038,.315,.13,.33,0x3c313d);
+ box(h,0,1.26+bob,-.035,.39,.13,.38,cap);
+ box(h,0,1.245+bob,.19,.35,.035,.21,0xeac68a);
+ for(const a of [-1,1]){
+  body(1.07,a*.072,.027,.032,.165,0x513e48);
+  const step=st*a,footY=.035+Math.max(0,step)*.20;
+  box(h,a*.115,.13+Math.max(0,step)*.12,step*.12,.158,.37,.17,0x263d56);
+  box(h,a*.115,footY,step*.22+.044,.17,.107,.23,0x634f55);
+  box(h,a*.29,.52+bob,-step*.125,.11,.30,.135,0x2d9294);
+  box(h,a*.29,.466+bob,-step*.15,.111,.091,.131,0xe3b48b);
+ }
+ for(let k=0;k<h.length;k+=6){const xx=h[k],zz=h[k+2];h[k]=x+xx*Math.cos(ang)+zz*Math.sin(ang);h[k+2]=z-xx*Math.sin(ang)+zz*Math.cos(ang);}
+ const blaze=.34+(reduced?0:Math.sin(t*.014)*.08+Math.sin(t*.019)*.06);
+ mound(mesh2,camp[0],.10,camp[1],.27,blaze,[0xf0a363,0xf9bb6b,0xd87955]);
+ mound(mesh2,camp[0]+.05,.17,camp[1]-.025,.16,Math.max(.2,blaze*.76),[0xffdc88,0xffc378]);
+ return mesh2.concat(h);
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>go(i)));followBtn.addEventListener('click',()=>follow());
 document.getElementById('reset').addEventListener('click',()=>go(0));
-nightBtn.addEventListener('click',()=>{night=!night;nightBtn.setAttribute('aria-pressed',String(night));nightBtn.textContent=night?'☀ יום':'☾ לילה';});
+act.addEventListener('click',interact);
+nightBtn.addEventListener('click',()=>{night=!night;syncHud();save();});
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>step(b.dataset.step)));
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-250,250)*.0015));},{passive:false});
-canvas.addEventListener('keydown',e=>{const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down','+':'in','=':'in','-':'out'}[e.key];if(k){e.preventDefault();step(k);}});
+const keys={arrowup:'n',w:'n',arrowdown:'s',s:'s',arrowleft:'w',a:'w',arrowright:'e',d:'e'};
+document.addEventListener('keydown',e=>{if(document.activeElement!==canvas)return;const k=e.key.toLowerCase();if(keys[k]){e.preventDefault();movingKeys.add(keys[k]);}else if(k==='e'){e.preventDefault();if(!e.repeat)interact();}else if(k==='+'||k==='='||k==='-'){e.preventDefault();step(k==='-'?'out':'in');}});
+window.addEventListener('keyup',e=>movingKeys.delete(keys[e.key.toLowerCase()]));
+canvas.addEventListener('blur',()=>movingKeys.clear());
+window.addEventListener('blur',()=>{movingKeys.clear();for(const {button} of held.values())button.removeAttribute('data-hold');held.clear();});
+window.addEventListener('pagehide',()=>{if(dirty)save();});
+for(const b of document.querySelectorAll('[data-walk]')){
+ const dir=b.dataset.walk;
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);held.set(e.pointerId,{dir,button:b});b.dataset.hold='';pressTick[dir]=performance.now()+110;});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(held.has(e.pointerId))held.delete(e.pointerId);if(![...held.values()].some(v=>v.button===b))b.removeAttribute('data-hold');});
+ b.addEventListener('click',e=>{if(e.detail===0)pressTick[dir]=performance.now()+180;});
+}
+locate();
 const pointers=new Map(),gap=()=>{const [a,b]=[...pointers.values()];return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;};
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);});
 canvas.addEventListener('pointermove',e=>{const prev=pointers.get(e.pointerId);if(!prev)return;const before=gap();pointers.set(e.pointerId,[e.clientX,e.clientY]);const now=gap();if(before&&now)zoom(before/now);else if(pointers.size===1)orbit(e.clientX-prev[0],e.clientY-prev[1]);});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>pointers.delete(e.pointerId));
 let last=0;
-function render(ms){if(!fallback.hidden)return;const delta=last?Math.min(60,ms-last):16;last=ms;const f=reduced?1:1-Math.exp(-delta/104),f2=reduced?1:1-Math.exp(-delta/165);
+function render(ms){if(!fallback.hidden)return;const delta=last?Math.min(60,ms-last):16;last=ms;simulate(delta,ms);const f=reduced?1:1-Math.exp(-delta/104),f2=reduced?1:1-Math.exp(-delta/165);
 th+=(goal[0]-th)*f;ph+=(goal[1]-ph)*f;ds+=(goal[2]-ds)*f;at=at.map((v,i)=>v+(goal[3][i]-v)*f2);level+=((night?1:0)-level)*f2;
 const ratio=Math.min(devicePixelRatio||1,1.65),w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
 const eye=[at[0]+Math.sin(th)*Math.cos(ph)*ds,at[1]+Math.sin(ph)*ds,at[2]+Math.cos(th)*Math.cos(ph)*ds];
-frame3d(w,h,eye,at,ms,level);
+frame3d(w,h,eye,at,ms,level,scenery(ms));
 canvas.dataset.ready='true';requestAnimationFrame(render);}
 requestAnimationFrame(render);
 })();
