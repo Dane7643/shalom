@@ -14,9 +14,8 @@
 @media(max-width:740px){.nav-inner{flex-wrap:wrap;gap:.4rem;padding-block:.5rem;min-height:3.6rem}.nav-toggle{display:block;min-height:40px}.sidebar{width:100%;padding-bottom:.3rem}.sidebar[data-closed]{display:none}.hero{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}.dashboard{grid-template-columns:1fr}.live-broadcast{grid-template-columns:1fr}}
 @media(max-width:470px){.hero{grid-template-columns:minmax(0,1fr) minmax(90px,.53fr);gap:.65rem}.hero h1{font-size:clamp(2rem,8.6vw,2.8rem)}.hero p{font-size:.91rem}.art{aspect-ratio:1;align-self:center}.art svg{width:125%;max-width:none}.pro-reset span{display:none}.pro-reset{min-width:40px;min-height:40px;justify-content:center}}
 </style><style id="radio-live-style">
-#radio-live{position:fixed;z-index:30;inset-inline-end:clamp(.65rem,3vw,2.2rem);bottom:calc(.65rem + env(safe-area-inset-bottom,0px));color:#f7f9ff;background:#142849;border:1px solid #51658a;border-radius:1rem;box-shadow:0 6px 24px #13244344;width:min(25rem,calc(100vw - 1.3rem));padding:.55rem .7rem}
-#radio-live:has(#radio-controls[hidden]){width:auto}
-body:has(#radio-live){padding-bottom:5.25rem}body:has(#radio-live #radio-controls:not([hidden])){padding-bottom:10rem}
+#radio-live{color:#f7f9ff;background:#142849;border:1px solid #51658a;border-radius:1rem;padding:.55rem .7rem;width:fit-content;max-width:100%;margin-block:1rem}
+#radio-live:has(#radio-controls:not([hidden])){width:min(100%,25rem)}
 #radio-live button,#radio-live select{font:inherit;min-height:44px;border-radius:.65rem;padding:.3rem .7rem;border:1px solid #617698}
 #radio-live button{color:#fff;background:#243d64}#radio-live #radio-play{background:#315bbc;border-color:#6d8bef}
 #radio-live select{background:#f8faff;color:#142849;min-width:0;flex:1 1 auto}
@@ -44,7 +43,7 @@ body:has(#radio-live){padding-bottom:5.25rem}body:has(#radio-live #radio-control
  <p id="pro-chat-note" class="pro-note">השאלות נשלחות ל־Cloudflare. אין להזין פרטים רגישים.</p>
 </section>
 
-</main><footer class="home-footer">חדשות של המדינה</footer><aside id="radio-live" aria-label="רדיו חי">
+<aside id="radio-live" aria-label="רדיו חי">
   <div class="radio-title"><button type="button" id="radio-expand" aria-controls="radio-controls" aria-expanded="false">♫ רדיו חי</button><button type="button" id="radio-stop-mini" hidden>עצור</button></div>
   <div id="radio-controls" hidden>
     <div class="radio-actions">
@@ -56,6 +55,7 @@ body:has(#radio-live){padding-bottom:5.25rem}body:has(#radio-live #radio-control
   </div>
   <audio id="radio-audio" preload="none"></audio>
 </aside>
+</main><footer class="home-footer">חדשות של המדינה</footer>
 <script>
 const el = id => document.getElementById(id);
 const timeFmt = new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
