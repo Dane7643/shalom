@@ -25,12 +25,16 @@
 .note{min-height:1.55em;color:#f8deaa;font-size:.86rem;margin:8px 0 2px}
 @media(max-width:780px){.places{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:540px){.viewer{height:clamp(390px,60svh,520px)}.walkpad{right:7px;bottom:8px;grid-template:42px 42px / repeat(3,42px)}#act{right:7px;bottom:104px;max-width:64%;}.tools{flex-wrap:wrap;max-width:100px}.navbtn{min-width:42px}.place span{width:19px;height:19px}}
+
+.talkopen{color:#f8def4;border-color:#937095}.talkopen[hidden]{display:none}
+#tamar-chat{width:min(94vw,520px);max-height:calc(100dvh - 20px);padding:0;color:#f7eff9;background:#152340;border:1px solid #a484ab;border-radius:20px;box-shadow:0 20px 70px #030813bd;overflow:auto}
+#tamar-chat::backdrop{background:#030b20ad}.t-head{padding:13px 16px;display:flex;align-items:center;gap:11px;background:#252947;border-bottom:1px solid #53445d}.t-badge{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#5c4166;color:#ffe1fa;flex:none}.t-head strong{display:block;font-size:1.05rem}.t-head small{color:#d4bbdc}.t-close{margin-inline-start:auto;min-width:44px}.t-flow{padding:12px 14px 14px}.t-log{display:flex;flex-direction:column;gap:8px;min-height:85px;max-height:min(35dvh,245px);overflow:auto;overscroll-behavior:contain}.t-line{max-width:92%;border-radius:11px;background:#293955;padding:8px 10px;color:#f2eef5;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.t-line[data-by="נורי"]{align-self:flex-end;background:#514060}.t-line small{display:block;color:#d2b3d8;margin-bottom:2px}.t-line button{display:block;margin:4px 0 0;min-height:44px;font-size:.82rem;padding:3px 9px}.t-suggest{display:flex;gap:5px;overflow:auto;margin:9px 0}.t-suggest button{white-space:nowrap;font-size:.79rem;padding:4px 8px;min-height:44px}.t-form{display:flex;gap:6px;align-items:stretch}.t-form input{width:100%;min-width:0;padding:9px;border:1px solid #736183;border-radius:10px;background:#101d35;color:white;font:16px system-ui}.t-form button{background:#e0b5dc;color:#241930;font-weight:750}.t-meta{display:flex;gap:7px 13px;align-items:center;flex-wrap:wrap;font-size:.78rem;color:#d1c5d9;margin-top:6px}.t-meta label{min-height:44px;display:flex;align-items:center;gap:4px}.t-hint{font-size:.78rem;color:#c9afd1}
 </style>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="index.html">חדשות של המדינה</a><a class="back" href="index.html">חזרה לדף הבית ←</a></div></header>
 <main class="wrap">
-<div class="intro"><div><div class="eye">סיור אינטראקטיבי</div><h1>אי השלווה</h1><p>הכפר התרחב עד מפרץ הצדפים ומפל הערפל. נורי מטייל איתכם, ותמר מטיילת בדרכה.</p></div><div class="mode"><button type="button" class="btn focusgame" id="follow" aria-pressed="true">♟ עקוב אחרי הדמות</button><button type="button" class="btn" id="watch" aria-pressed="false">מצא את תמר</button><button type="button" class="btn" id="night" aria-pressed="false">☾ לילה</button><button type="button" class="btn" id="reset">↺ חזרה להתחלה</button></div></div>
+<div class="intro"><div><div class="eye">סיור אינטראקטיבי</div><h1>אי השלווה</h1><p>הכפר התרחב עד מפרץ הצדפים ומפל הערפל. נורי מטייל איתכם, ותמר מטיילת בדרכה.</p></div><div class="mode"><button type="button" class="btn focusgame" id="follow" aria-pressed="true">♟ עקוב אחרי הדמות</button><button type="button" class="btn" id="watch" aria-pressed="false">מצא את תמר</button><button type="button" class="btn talkopen" id="talk-tamar" hidden>💬 שיחה עם תמר</button><button type="button" class="btn" id="night" aria-pressed="false">☾ לילה</button><button type="button" class="btn" id="reset">↺ חזרה להתחלה</button></div></div>
 <div class="gamebar" aria-label="מצב הדמות"><span>הדמות: <strong id="hero-name">נורי</strong></span><span id="day">יום 1</span><span id="fruit">פרי בסל: 0</span><span id="npc-state">תמר: יוצאת לטיול</span><span id="save-note">נשמר במכשיר הזה</span></div><section class="viewer" aria-label="תצוגת העולם">
 <canvas id="scene" tabindex="0" aria-label="אי השלווה בתלת־ממד" aria-describedby="hint"></canvas>
 <div class="hud" id="place-name" aria-live="polite">ליד הבית</div>
@@ -42,7 +46,14 @@
 <div class="places" aria-label="נקודות לסיור"><button type="button" class="btn place" data-place="0" aria-pressed="false"><span>01</span>כל האי</button><button type="button" class="btn place" data-place="1" aria-pressed="false"><span>02</span>טחנת הרוח</button><button type="button" class="btn place" data-place="2" aria-pressed="false"><span>03</span>שפת האגם</button><button type="button" class="btn place" data-place="3" aria-pressed="false"><span>04</span>בית נורי</button><button type="button" class="btn place" data-place="4" aria-pressed="false"><span>05</span>המטע</button><button type="button" class="btn place" data-place="5" aria-pressed="false"><span>06</span>תצפית הצוק</button><button type="button" class="btn place" data-place="6" aria-pressed="false"><span>07</span>מפל הערפל</button><button type="button" class="btn place" data-place="7" aria-pressed="false"><span>08</span>מפרץ הצדפים</button></div>
 <p class="note" id="story" aria-live="polite">נורי ליד הבית. הכפתורים מימין מזיזים את הדמות.</p>
 <p class="hint" id="hint">הליכה: כפתורי החיצים במסך, או חיצים ו־WASD במקלדת אחרי לחיצה על האי. גררו לסיבוב המצלמה; E מפעיל פעולה ליד הדמות.</p>
-</main>
+<dialog id="tamar-chat" aria-labelledby="tamar-title">
+<div class="t-head"><span class="t-badge" aria-hidden="true">✦</span><div><strong id="tamar-title">שיחה עם תמר</strong><small>דמות AI באי השלווה • בלי מיקרופון</small></div><form method="dialog" class="t-close"><button class="btn" aria-label="סגור את השיחה">✕</button></form></div>
+<div class="t-flow">
+<div class="t-log" id="tamar-log" role="log" aria-label="תמליל" aria-live="polite"></div>
+<div class="t-suggest" aria-label="שאלות לדוגמה"><button type="button" class="btn" data-say="איפה המפל?">איפה המפל?</button><button type="button" class="btn" data-say="מה את עושה עכשיו?">מה את עושה עכשיו?</button><button type="button" class="btn" data-say="איך קוטפים פרי?">איך קוטפים פרי?</button></div>
+<form id="tamar-form" class="t-form"><input id="tamar-question" maxlength="155" autocomplete="off" aria-label="שאלה לתמר" placeholder="כתבו לתמר…" required><button class="btn" id="tamar-send">שליחה</button></form>
+<div class="t-meta"><label><input id="tamar-auto" type="checkbox" checked> השמעה אוטומטית</label><span class="t-hint" id="tamar-note" role="status">השאלות נשלחות לשירות הענן של האתר. אל תכניסו פרטים אישיים.</span></div>
+</div></dialog></main>
 <script>
 'use strict';
 (() => {
@@ -276,7 +287,7 @@ function simulate(delta,ms){updateNpc(delta);
  if(following){goal[3]=[player.x,.57,player.z];locate();}
  if(dirty&&ms-lastSave>680){lastSave=ms;save();}
  // DOM coordinates also make the walking controls verifiable without reading saved records.
- if(walking)contextInfo.dataset.position=player.x.toFixed(2)+','+player.z.toFixed(2);
+ if(walking)contextInfo.dataset.position=player.x.toFixed(2)+','+player.z.toFixed(2); updateTalk();
 }
 contextInfo.dataset.position=player.x.toFixed(2)+','+player.z.toFixed(2);
 function character(mesh2,actor,npc){
@@ -323,6 +334,50 @@ for(const b of document.querySelectorAll('[data-walk]')){
  b.addEventListener('click',e=>{if(e.detail===0)pressTick[dir]=performance.now()+180;});
 }
 locate();
+const talkBtn=document.getElementById('talk-tamar'),dialog=document.getElementById('tamar-chat'),talkLog=document.getElementById('tamar-log'),talkForm=document.getElementById('tamar-form'),ask=document.getElementById('tamar-question'),send=document.getElementById('tamar-send'),auto=document.getElementById('tamar-auto'),talkNote=document.getElementById('tamar-note');
+const chatEndpoint='https://shalom-chat.dane73566.workers.dev/chat',speech=window.speechSynthesis;
+let busy=false,trace=[],voices=[],activeUtterance=null;
+function refreshVoice(){voices=speech?.getVoices?.()||[];}refreshVoice();speech?.addEventListener?.('voiceschanged',refreshVoice);
+function voiceNote(msg){talkNote.textContent=msg;}
+function utter(txt,clicked){
+ if(!speech||!window.SpeechSynthesisUtterance){voiceNote('הדפדפן הזה לא תומך בהקראה. התשובה עדיין מוצגת כאן.');return;}
+ refreshVoice();const he=voices.find(v=>/^(he|iw)([-_]|$)/i.test(v.lang)&&v.localService)||voices.find(v=>/^(he|iw)([-_]|$)/i.test(v.lang));
+ if(voices.length&&!he){voiceNote('לא נמצא קול עברי בדפדפן. אפשר לקרוא את התשובה כאן.');return;}
+ speech.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='he-IL';u.rate=.94;if(he)u.voice=he;activeUtterance=u;
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))voiceNote(clicked?'ההקראה לא הצליחה בדפדפן הזה.':'כדי לשמוע, לחצו על ״השמעה״ ליד התשובה.');};
+ u.onend=()=>{if(activeUtterance===u)activeUtterance=null;};speech.speak(u);
+}
+function line(by,txt,read=false){const row=document.createElement('div'),label=document.createElement('small'),body=document.createElement('div');row.className='t-line';row.dataset.by=by;label.textContent=by;body.textContent=txt;row.append(label,body);
+ if(read){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='🔊 השמעה';b.addEventListener('click',()=>utter(txt,true));row.append(b);}
+ talkLog.append(row);if(talkLog.childElementCount>16)talkLog.firstElementChild.remove();talkLog.scrollTop=talkLog.scrollHeight;return row;
+}
+function canTalk(){return watching||dist(player.x,player.z,[tamar.x,tamar.z])<=3.25;}
+function updateTalk(){const hide=!canTalk();if(talkBtn.hidden!==hide)talkBtn.hidden=hide;}
+talkBtn.addEventListener('click',()=>{if(!canTalk()||dialog.open)return;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');if(!talkLog.childElementCount)line('תמר','היי, אני תמר. רוצה לשאול אותי משהו על האי?',true);});
+dialog.addEventListener('close',()=>speech?.cancel());
+auto.addEventListener('change',()=>{if(!auto.checked)speech?.cancel();});
+const localGuide=question=>{
+ if(/מפל/.test(question))return 'מפל הערפל נמצא בצפון־מערב האי. אפשר לבחור ״מפל הערפל״ כדי לראות אותו מקרוב.';
+ if(/פרי|פירות|מטע|לקטוף/.test(question))return 'תגיעו למטע בצפון־מזרח. ליד העצים מופיע כפתור ״לקטוף פרי״. הפרי מתחדש אחרי שינה בבית של נורי.';
+ if(/עושה|עכשיו|תמר/.test(question))return 'כרגע אני '+(tamar.lastReport||'יוצאת לטיול')+'.';
+ if(/בית|לישון/.test(question))return 'בית נורי בצד המערבי. ליד הבית יש כפתור ״לישון עד הבוקר״.';
+ if(/מפרץ|צדפ/.test(question))return 'מפרץ הצדפים בדרום־מזרח. יש כפתור עם שמו מתחת לאי.';
+ return '';
+};
+function questionFor(q){
+ const previous=trace.length?('\nבשיחה הקודמת שאלו: '+trace[trace.length-1].slice(0,52)):'';
+ return 'את תמר, דמות בדיונית מאי השלווה. עני בגוף ראשון בעברית טבעית, עד 2 משפטים קצרים, בלי קישורים. דברי על האי ולא כעוזרת כללית. אם אין פרט, אל תמציאי. באי: מפל בצפון־מערב; מטע בצפון־מזרח, קוטפים פרי ליד העצים; מפרץ בדרום־מזרח; בית נורי במערב, שינה מתחילה יום חדש; יש אגם וטחנת רוח. עכשיו את '+(tamar.lastReport||'מטיילת')+'. יום '+player.day+', '+(night?'לילה':'אור יום')+'.'+previous+'\nשאלה: '+q;
+}
+talkForm.addEventListener('submit',async e=>{
+ e.preventDefault();const q=ask.value.trim().slice(0,155);if(!q||busy||!dialog.open)return;
+ busy=true;send.disabled=true;ask.value='';line('נורי',q);const pending=line('תמר','חושבת…');let ans='',online=true;const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),12000);
+ try{const r=await fetch(chatEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:questionFor(q)}),credentials:'omit',cache:'no-store',signal:stop.signal});if(!r.ok)throw Error(String(r.status));const d=await r.json();if(typeof d?.answer!=='string'||!d.answer.trim())throw Error('no answer');ans=d.answer.trim().slice(0,420);if(!/[א-ת]/.test(ans))throw Error('not Hebrew');}
+ catch(_){online=false;ans=localGuide(q)||'החיבור שלי לענן לא זמין כרגע. אפשר לנסות שוב עוד מעט.';}
+ finally{clearTimeout(timer);busy=false;send.disabled=false;pending.remove();}
+ trace.push(q);if(trace.length>4)trace.shift();line(online?'תמר':'תמר • תשובה מקומית',ans,true);if(auto.checked&&dialog.open)utter(ans,false);
+});
+for(const b of dialog.querySelectorAll('[data-say]'))b.addEventListener('click',()=>{if(!busy){ask.value=b.dataset.say;talkForm.requestSubmit();}});
+updateTalk();
 const pointers=new Map(),gap=()=>{const [a,b]=[...pointers.values()];return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;};
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);});
 canvas.addEventListener('pointermove',e=>{const prev=pointers.get(e.pointerId);if(!prev)return;const before=gap();pointers.set(e.pointerId,[e.clientX,e.clientY]);const now=gap();if(before&&now)zoom(before/now);else if(pointers.size===1)orbit(e.clientX-prev[0],e.clientY-prev[1]);});
