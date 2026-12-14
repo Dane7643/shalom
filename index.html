@@ -13,7 +13,18 @@
 .home-footer{border-top:1px solid var(--line);padding-block:1.1rem;color:var(--muted);font-size:.86rem}
 @media(max-width:740px){.nav-inner{flex-wrap:wrap;gap:.4rem;padding-block:.5rem;min-height:3.6rem}.nav-toggle{display:block;min-height:40px}.sidebar{width:100%;padding-bottom:.3rem}.sidebar[data-closed]{display:none}.hero{grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}.dashboard{grid-template-columns:1fr}.live-broadcast{grid-template-columns:1fr}}
 @media(max-width:470px){.hero{grid-template-columns:minmax(0,1fr) minmax(90px,.53fr);gap:.65rem}.hero h1{font-size:clamp(2rem,8.6vw,2.8rem)}.hero p{font-size:.91rem}.art{aspect-ratio:1;align-self:center}.art svg{width:125%;max-width:none}.pro-reset span{display:none}.pro-reset{min-width:40px;min-height:40px;justify-content:center}}
-</style></head><body class="home" id="top">
+</style><style id="radio-live-style">
+#radio-live{position:fixed;z-index:30;inset-inline-end:clamp(.65rem,3vw,2.2rem);bottom:calc(.65rem + env(safe-area-inset-bottom,0px));color:#f7f9ff;background:#142849;border:1px solid #51658a;border-radius:1rem;box-shadow:0 6px 24px #13244344;width:min(25rem,calc(100vw - 1.3rem));padding:.55rem .7rem}
+#radio-live:has(#radio-controls[hidden]){width:auto}
+body:has(#radio-live){padding-bottom:5.25rem}body:has(#radio-live #radio-controls:not([hidden])){padding-bottom:10rem}
+#radio-live button,#radio-live select{font:inherit;min-height:44px;border-radius:.65rem;padding:.3rem .7rem;border:1px solid #617698}
+#radio-live button{color:#fff;background:#243d64}#radio-live #radio-play{background:#315bbc;border-color:#6d8bef}
+#radio-live select{background:#f8faff;color:#142849;min-width:0;flex:1 1 auto}
+.radio-title,.radio-actions{display:flex;gap:.5rem;align-items:center}.radio-title{justify-content:space-between}.radio-actions{flex-wrap:wrap;margin-top:.4rem}
+#radio-note{color:#d6e2ff;font-size:.85rem;line-height:1.4;margin-top:.35rem;min-height:1.2em}
+#radio-source{color:#d6e2ff;font-size:.82rem;margin-inline-start:.25rem}
+</style>
+</head><body class="home" id="top">
 <header class="home-head"><div class="wrap nav-inner"><a class="brand" href="#top">חדשות של המדינה</a><button type="button" class="nav-toggle" id="nav-toggle" aria-controls="sidebar" aria-expanded="false">תפריט</button><div id="sidebar" class="sidebar" data-closed><nav aria-label="ניווט ראשי"><a href="#top" aria-current="page">דף הבית</a><a href="#news">חדשות</a><a href="#live-video">שידור חי</a><a href="#weather">מזג אוויר</a><a href="trips.html">טיולים</a><a href="photos.html">תמונות</a><a href="jokes.html">בדיחות</a><a href="satellite.html">מפה לוויינית</a><a href="world.html?v=tamar-voice">אי השלווה</a><a href="compass.html?v=live">מצפן</a><a href="#site-helper">צ׳אט</a></nav></div></div></header><main><section class="hero" aria-labelledby="welcome"><div><h1 id="welcome">חדשות של המדינה</h1><p>כותרות אחרונות, שידור חי ומזג האוויר בחיפה.</p><a href="https://wa.me/?text=https%3A%2F%2Fdane7643.github.io%2Fshalom%2F" class="share-whatsapp"><svg aria-hidden="true" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.6-.75L4 21l1.45-4.65a8.5 8.5 0 1 1 15.55-4.85z"/><path d="M8.5 9.5h.1m3.9 0h.1m3.9 0h.1M8.5 13.5h8" stroke-linecap="round"/></svg>שיתוף ב־WhatsApp</a></div>
 <div class="art"><svg role="img" aria-label="גלובוס בגוני כחול וזהב" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="globe-sea" cx=".28" cy=".2" r=".9"><stop stop-color="#84bbff"/><stop offset=".52" stop-color="#315da2"/><stop offset="1" stop-color="#163751"/></radialGradient><linearGradient id="globe-land" x2="1" y2="1"><stop stop-color="#ffedb9"/><stop offset="1" stop-color="#bc9058"/></linearGradient><clipPath id="globe-clip"><circle cx="180" cy="130" r="86"/></clipPath></defs><circle cx="180" cy="130" r="106" fill="#abc9ff" opacity=".18"/><circle cx="180" cy="130" r="86" fill="url(#globe-sea)"/><g clip-path="url(#globe-clip)"><g stroke="#c2f6ee" opacity=".26"><ellipse cx="180" cy="130" rx="45" ry="86"/><path d="M180 44v172M94 130h172M104 91q76 26 152 0M104 169q76-26 152 0"/></g><path d="m107 89 20-16 23 2 9 12 15 4-5 13-17 3-3 15-15 9-15-13-15-4zm51 43 15 5 12 13-4 17-14 22-4-18-11-15zm39-53 14-14 26 8 20 16 11 23-17 12-14-4-11 14-10-7 3-12-10-5-10 7-14-10zm-4 45 22 5 7 15-10 21-15 3-11-20zm43 37 18-7 12 12-8 17-18-5z" fill="url(#globe-land)" opacity=".91"/></g><circle cx="180" cy="130" r="86" stroke="#bcd8ff" stroke-width="2"/><ellipse cx="180" cy="130" rx="132" ry="36" transform="rotate(-23 180 130)" stroke="#f3d093" stroke-width="1.5" stroke-dasharray="4 7" opacity=".82"/><circle cx="278" cy="76" r="5" fill="#ffe29e"/><circle cx="68" cy="150" r="3" fill="#a3bbfd"/><path d="M285 135v14m-7-7h14M76 87v10m-5-5h10" stroke="#e7eec9" stroke-width="2" stroke-linecap="round"/></svg></div></section>
 
@@ -33,7 +44,19 @@
  <p id="pro-chat-note" class="pro-note">השאלות נשלחות ל־Cloudflare. אין להזין פרטים רגישים.</p>
 </section>
 
-</main><footer class="home-footer">חדשות של המדינה</footer><script>
+</main><footer class="home-footer">חדשות של המדינה</footer><aside id="radio-live" aria-label="רדיו חי">
+  <div class="radio-title"><button type="button" id="radio-expand" aria-controls="radio-controls" aria-expanded="false">♫ רדיו חי</button><button type="button" id="radio-stop-mini" hidden>עצור</button></div>
+  <div id="radio-controls" hidden>
+    <div class="radio-actions">
+      <select id="radio-station" aria-label="תחנת רדיו"><option value="bet">כאן ב׳</option><option value="gimel">כאן גימל</option><option value="glg">גלגלצ</option><option value="haifa">רדיו חיפה</option></select>
+      <button type="button" id="radio-play">נגן</button>
+    </div>
+    <p id="radio-note" role="status" aria-live="polite">בחר תחנה ולחץ על נגן.</p>
+    <a id="radio-source" hidden target="_blank" rel="noopener noreferrer">פתח באתר התחנה ↗</a>
+  </div>
+  <audio id="radio-audio" preload="none"></audio>
+</aside>
+<script>
 const el = id => document.getElementById(id);
 const timeFmt = new Intl.DateTimeFormat('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
 const links = document.querySelectorAll('.sidebar a');
@@ -133,4 +156,46 @@ liveToggle.addEventListener('click',()=>{
  videoFrame.referrerPolicy='strict-origin-when-cross-origin';
  liveFrame.hidden=false;liveFrame.append(videoFrame);
 });
-</script></body></html>
+</script><script id="radio-live-script">
+(() => {
+  const byId=id=>document.getElementById(id);
+  const a=byId('radio-audio'), picker=byId('radio-station'), toggle=byId('radio-expand'),
+        play=byId('radio-play'), mini=byId('radio-stop-mini'), panel=byId('radio-controls'),
+        note=byId('radio-note'), source=byId('radio-source');
+  const stations={
+    bet:['https://27873.live.streamtheworld.com/KAN_BET.mp3','https://www.kan.org.il/live/'],
+    gimel:['https://27873.live.streamtheworld.com/KAN_GIMMEL.mp3','https://www.kan.org.il/live/'],
+    glg:['https://glzwizzlv.bynetcdn.com/glglz_mp3','https://glz.co.il/'],
+    haifa:['https://1075.livecdn.biz/radiohaifa','https://1075.fm/']
+  };
+  let active=false, attempt=0, timer;
+  const label=()=>picker.options[picker.selectedIndex].textContent;
+  function stop(status='השידור נעצר.'){
+    active=false;attempt++;clearTimeout(timer);a.pause();a.removeAttribute('src');a.load();
+    play.textContent='נגן';mini.hidden=true;note.textContent=status;source.hidden=true;
+  }
+  function failure(){
+    stop('לא הצלחנו לחבר את השידור. אפשר לנסות שוב או לפתוח באתר התחנה.');
+    source.href=stations[picker.value][1];source.hidden=false;
+  }
+  function start(){
+    active=true;const thisAttempt=++attempt;clearTimeout(timer);
+    source.hidden=true;play.textContent='עצור';mini.hidden=false;note.textContent='מתחבר ל'+label()+'…';
+    a.src=stations[picker.value][0];
+    timer=setTimeout(()=>{if(active&&thisAttempt===attempt)failure();},15000);
+    a.play().catch(()=>{if(active&&thisAttempt===attempt)failure();});
+  }
+  toggle.addEventListener('click',()=>{
+    panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));
+  });
+  play.addEventListener('click',()=>active?stop():start());
+  mini.addEventListener('click',()=>stop());
+  picker.addEventListener('change',()=>{
+    const wasActive=active;stop('בחרת '+label()+'.');if(wasActive)start();
+  });
+  a.addEventListener('playing',()=>{if(active){clearTimeout(timer);note.textContent='עכשיו בשידור: '+label();}});
+  a.addEventListener('error',()=>{if(active&&a.error)failure();});
+  byId('live-toggle')?.addEventListener('click',()=>{if(active&&byId('live-toggle').getAttribute('aria-expanded')==='true')stop();});
+})();
+</script>
+</body></html>
