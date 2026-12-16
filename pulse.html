@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>מד דופק במצלמה | חדשות של המדינה</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#142440;font:1rem system-ui,sans-serif;line-height:1.65}main{max-width:610px;margin:auto;padding:1rem}.back{color:#164a8f}.card{background:#fff;border:1px solid #d6e2f2;border-radius:1.4rem;padding:clamp(1rem,4vw,2rem);margin-top:.8rem;box-shadow:0 9px 28px #19385913}h1{font-size:clamp(1.75rem,6vw,2.55rem);line-height:1.15;margin:.35em 0}.display{border-radius:1rem;background:#102447;color:#fff;padding:1rem;text-align:center;margin:1rem 0}.heart{display:block;color:#ff9eaf;font-size:1.65rem}.number{display:block;font-size:3rem;font-weight:750;line-height:1.1}progress{width:100%;height:.75rem;accent-color:#d75378}.buttons{display:flex;gap:.75rem;flex-wrap:wrap}button{font:inherit;font-weight:700;border:1px solid #163f78;border-radius:.75rem;min-height:48px;padding:.5rem 1.2rem;background:#174f97;color:white}button:disabled{opacity:.5}button#stop{background:#fff;color:#173e73}.note{font-size:.9rem;color:#334969;margin-bottom:0}video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#status{min-height:3em;margin:.55rem 0}
+</style></head><body><main><a class="back" href="./">חזרה לדף הבית</a><section class="card"><h1>מד דופק במצלמה</h1><p>בלחיצה על ״התחל מדידה״, אשר גישה למצלמה. הנח בעדינות את קצה האצבע על העדשה האחורית, והחזק את הטלפון והאצבע בלי לזוז במשך כ־20 שניות.</p>
+<div class="display"><span class="heart" aria-hidden="true">♥</span><output id="result" class="number" aria-label="אומדן דופק" aria-live="polite">—</output><span>פעימות בדקה</span><progress id="progress" value="0" max="100" aria-label="התקדמות המדידה"></progress></div>
+<div class="buttons"><button id="start" type="button">התחל מדידה</button><button id="stop" type="button" disabled>עצור</button></div><p id="status" role="status">המצלמה כבויה.</p>
+<p class="note">זהו אומדן בלבד, לא מכשיר רפואי. הוא לא מזהה הפרעות קצב, ותוצאה תקינה לא שוללת בעיה. הווידאו מעובד רק במכשיר, לא נשמר ולא נשלח. לא נעשה שימוש במיקרופון.</p></section><video id="camera" autoplay muted playsinline aria-hidden="true" tabindex="-1"></video></main>
+<script>
+'use strict';
+function bpm(s){
+ if(s.length<140||s.at(-1)[0]-s[0][0]<9000)return null;
+ const n=Math.floor((s.at(-1)[0]-s[0][0])/40), x=[];let j=0;
+ for(let i=0;i<n;i++){const t=s[0][0]+i*40;while(j+1<s.length-1&&s[j+1][0]<t)j++;const a=s[j],b=s[j+1],d=b[0]-a[0];if(d>250||d<=0)return null;x.push(a[1]+(b[1]-a[1])*(t-a[0])/d);}
+ const y=[];for(let i=13;i<x.length-13;i++){let a=0,b=0;for(let k=-13;k<=13;k++)a+=x[i+k];for(let k=-2;k<=2;k++)b+=x[i+k];y.push(b/5-a/27)}
+ const rms=Math.sqrt(y.reduce((a,v)=>a+v*v,0)/y.length);if(rms<.1||rms>5)return null;
+ const z=y.map((v,i)=>i>2&&i<y.length-3&&Math.abs(v-y[i-1])>rms*1.45?1:0);if(z.some(Boolean))return null;
+ const scores=[];for(let l=0;l<=40;l++){let a=0,b=0,c=0;for(let i=l;i<y.length;i++){a+=y[i]*y[i-l];b+=y[i]**2;c+=y[i-l]**2}scores.push(a/Math.sqrt(b*c)||0)}
+ const peaks=[];for(let l=9;l<39;l++)if(scores[l]>=scores[l-1]&&scores[l]>scores[l+1])peaks.push(l);
+ const best=Math.max(...peaks.map(l=>scores[l]));const l=peaks.find(l=>scores[l]>=.69&&scores[l]>=best-.11);if(!l)return null;
+ const a=scores[l-1],b=scores[l],c=scores[l+1],d=a-2*b+c;const shift=d?(a-c)/(2*d):0;
+ return 1500/(l+Math.max(-.5,Math.min(.5,shift)));
+}
+const el=id=>document.getElementById(id), video=el('camera'),canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;
+const ctx=canvas.getContext('2d',{willReadFrequently:true});let stream=null,token=0,timer=0,timeout=0,samples=[],hold=0,last=-1,began=0, torch=false;
+function say(t){if(el('status').textContent!==t)el('status').textContent=t}
+function finish(t){token++;clearTimeout(timer);clearTimeout(timeout);if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;video.pause();video.srcObject=null;samples=[];el('start').disabled=false;el('stop').disabled=true;say(t)}
+function frame(id){
+ if(id!==token)return;
+ if(video.readyState>=2&&video.videoWidth&&video.videoHeight&&video.currentTime!==last){
+  last=video.currentTime;const t=performance.now(),w=video.videoWidth,h=video.videoHeight,k=Math.floor(Math.min(w,h)/2);
+  try{
+   ctx.drawImage(video,(w-k)/2,(h-k)/2,k,k,0,0,32,32);const p=ctx.getImageData(0,0,32,32).data;
+   let r=0,g=0,b=0,clip=0;
+   for(let i=0;i<p.length;i+=4){r+=p[i];g+=p[i+1];b+=p[i+2];if(p[i+1]>248||p[i+1]<6)clip++}
+   r/=1024;g/=1024;b/=1024;
+   if(r<45||g<9||g>240||clip>300||r<g*1.12||r<b*1.18){
+    if(t-hold>600){samples=[];el('progress').value=0;say(torch?'כסה בעדינות את העדשה האחורית ואל תזוז.':'כסה את העדשה האחורית. אם חשוך, נסה שוב ליד אור חזק.')}
+   }else{
+    if(t-hold>600)samples=[];hold=t;
+    samples.push([t,g]);const dur=t-samples[0][0];
+    el('progress').value=Math.min(100,Math.round(dur/190));
+    say('מודד. החזק את האצבע והטלפון בלי לזוז.');
+    if(dur>=19000){
+     const mid=samples[0][0]+dur/2, a=bpm(samples.filter(v=>v[0]<=mid)), b=bpm(samples.filter(v=>v[0]>mid)), c=bpm(samples);
+     if(a===null||b===null||c===null||Math.abs(a-b)>6||Math.abs(c-(a+b)/2)>5){
+      el('progress').value=0;finish('לא הצלחנו למדוד קריאה יציבה. אפשר לנסות שוב.');return;
+     }
+     el('result').textContent=Math.round((a+b+2*c)/4);el('progress').value=100;finish('המדידה הסתיימה והמצלמה כובתה.');return;
+    }
+   }
+  }catch{finish('לא הצלחנו לקרוא מהמצלמה. נסה שוב בספארי.');return}
+ }
+ if(performance.now()-began>40000){el('progress').value=0;finish('לא הצלחנו למדוד קריאה יציבה. אפשר לנסות שוב.');return}
+ timer=setTimeout(()=>frame(id),34);
+}
+el('start').addEventListener('click',async ()=>{
+ el('result').textContent='—';el('progress').value=0;
+ if(!navigator.mediaDevices?.getUserMedia||!ctx){say('המצלמה לא זמינה כאן. נסה לפתוח את הדף ישירות בספארי.');return}
+ const id=++token;el('start').disabled=true;el('stop').disabled=false;say('ממתין לאישור גישה למצלמה.');
+ timeout=setTimeout(()=>{if(id===token)finish('לא התקבל אישור או שהמצלמה לא נפתחה. אפשר לנסות שוב.')},45000);
+ try{
+  const got=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}});
+  if(id!==token){got.getTracks().forEach(t=>t.stop());return}
+  stream=got;const track=got.getVideoTracks()[0];torch=false;
+  if(track.getCapabilities?.().torch){void track.applyConstraints({advanced:[{torch:true}]}).then(()=>{if(id===token)torch=true}).catch(()=>{});}
+  track.addEventListener('ended',()=>{if(id===token){el('progress').value=0;finish('המצלמה נותקה. אפשר לנסות שוב.')}});
+  video.srcObject=got;await video.play();
+  if(id!==token)return;
+  began=performance.now();hold=0;last=-1;samples=[];say('כסה בעדינות את העדשה האחורית.');frame(id);
+ }catch(e){if(id===token)finish(e.name==='NotAllowedError'?'לא ניתנה גישה למצלמה. אפשר לאשר בספארי ולנסות שוב.':'לא הצלחנו לפתוח את המצלמה. נסה לפתוח את הדף ישירות בספארי.')}
+});
+el('stop').addEventListener('click',()=>{el('progress').value=0;finish('המדידה נעצרה והמצלמה כובתה.')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!el('stop').disabled){el('progress').value=0;finish('המדידה נעצרה כי עברת למסך אחר.')}});
+window.addEventListener('pagehide',()=>{if(!el('stop').disabled)finish('המדידה נעצרה.')});
+</script></body></html>
