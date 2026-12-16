@@ -9,51 +9,59 @@
 <script>
 'use strict';
 function bpm(s){
- if(s.length<140||s.at(-1)[0]-s[0][0]<9000)return null;
+ if(s.length<82||s.at(-1)[0]-s[0][0]<8500)return null;
+ let gaps=0;
  const n=Math.floor((s.at(-1)[0]-s[0][0])/40), x=[];let j=0;
- for(let i=0;i<n;i++){const t=s[0][0]+i*40;while(j+1<s.length-1&&s[j+1][0]<t)j++;const a=s[j],b=s[j+1],d=b[0]-a[0];if(d>250||d<=0)return null;x.push(a[1]+(b[1]-a[1])*(t-a[0])/d);}
+ for(let i=0;i<n;i++){const t=s[0][0]+i*40;while(j+1<s.length-1&&s[j+1][0]<t)j++;const a=s[j],b=s[j+1],d=b[0]-a[0];if(d>420||d<=0)return null;if(d>190&&++gaps>n*.10)return null;x.push(a[1]+(b[1]-a[1])*(t-a[0])/d);}
  const y=[];for(let i=13;i<x.length-13;i++){let a=0,b=0;for(let k=-13;k<=13;k++)a+=x[i+k];for(let k=-2;k<=2;k++)b+=x[i+k];y.push(b/5-a/27)}
- const rms=Math.sqrt(y.reduce((a,v)=>a+v*v,0)/y.length);if(rms<.1||rms>5)return null;
- const z=y.map((v,i)=>i>2&&i<y.length-3&&Math.abs(v-y[i-1])>rms*1.45?1:0);if(z.some(Boolean))return null;
+ const rms=Math.sqrt(y.reduce((a,v)=>a+v*v,0)/y.length);if(rms<.075||rms>5)return null;
+ const z=y.map((v,i)=>i>2&&i<y.length-3&&Math.abs(v-y[i-1])>rms*1.45?1:0);if(z.reduce((a,v)=>a+v,0)>2)return null;
  const scores=[];for(let l=0;l<=40;l++){let a=0,b=0,c=0;for(let i=l;i<y.length;i++){a+=y[i]*y[i-l];b+=y[i]**2;c+=y[i-l]**2}scores.push(a/Math.sqrt(b*c)||0)}
  const peaks=[];for(let l=9;l<39;l++)if(scores[l]>=scores[l-1]&&scores[l]>scores[l+1])peaks.push(l);
  const best=Math.max(...peaks.map(l=>scores[l]));const l=peaks.find(l=>scores[l]>=.69&&scores[l]>=best-.11);if(!l)return null;
  const a=scores[l-1],b=scores[l],c=scores[l+1],d=a-2*b+c;const shift=d?(a-c)/(2*d):0;
  return 1500/(l+Math.max(-.5,Math.min(.5,shift)));
 }
+function estimate(s){
+ const t=s.at(-1)[0], start=t-18500, mid=t-9250, found=[];
+ for(const channel of [1,2]){
+  const v=s.filter(a=>a[0]>=start&&a[channel]>7&&a[channel]<248).map(a=>[a[0],a[channel]]);
+  const a=bpm(v.filter(p=>p[0]<=mid)), b=bpm(v.filter(p=>p[0]>mid)), c=bpm(v);
+  if(a!==null&&b!==null&&c!==null&&Math.abs(a-b)<=6&&Math.abs(c-(a+b)/2)<=5)found.push((a+b+2*c)/4);
+ }
+ if(!found.length||found.length>1&&Math.abs(found[0]-found[1])>6)return null;
+ return Math.round(found.reduce((a,b)=>a+b,0)/found.length);
+}
 const el=id=>document.getElementById(id), video=el('camera'),canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;
-const ctx=canvas.getContext('2d',{willReadFrequently:true});let stream=null,token=0,timer=0,timeout=0,samples=[],hold=0,last=-1,began=0, lastFrame=0, torch=false;
+const ctx=canvas.getContext('2d',{willReadFrequently:true});let stream=null,token=0,timer=0,timeout=0,samples=[],hold=0,last=-1,began=0, lastFrame=0, torch=false, attempt=0, hadCover=false, frameHandle=null;
 function say(t){if(el('status').textContent!==t)el('status').textContent=t}
-function finish(t){token++;clearTimeout(timer);clearTimeout(timeout);if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;video.pause();video.srcObject=null;video.hidden=true;samples=[];el('start').disabled=false;el('stop').disabled=true;say(t)}
-function frame(id){
+function finish(t){token++;clearTimeout(timer);clearTimeout(timeout);if(frameHandle!==null){video.cancelVideoFrameCallback?.(frameHandle);frameHandle=null}if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;video.pause();video.srcObject=null;video.hidden=true;samples=[];el('start').disabled=false;el('stop').disabled=true;say(t)}
+function frame(id,rendered=false){
  if(id!==token)return;
- if(video.readyState>=2&&video.videoWidth&&video.videoHeight&&video.currentTime!==last){
+ if(video.readyState>=2&&video.videoWidth&&video.videoHeight&&(rendered||video.currentTime!==last)){
   last=video.currentTime;const t=performance.now();lastFrame=t;const w=video.videoWidth,h=video.videoHeight,k=Math.floor(Math.min(w,h)/2);
   try{
    ctx.drawImage(video,(w-k)/2,(h-k)/2,k,k,0,0,32,32);const p=ctx.getImageData(0,0,32,32).data;
-   let r=0,g=0,b=0,clip=0;
-   for(let i=0;i<p.length;i+=4){r+=p[i];g+=p[i+1];b+=p[i+2];if(p[i+1]>248||p[i+1]<6)clip++}
+   let r=0,g=0,b=0,clip=0,redClip=0;
+   for(let i=0;i<p.length;i+=4){r+=p[i];g+=p[i+1];b+=p[i+2];if(p[i+1]>248||p[i+1]<6)clip++;if(p[i]>248||p[i]<6)redClip++}
    r/=1024;g/=1024;b/=1024;
-   if(r<45||g<9||g>240||clip>300||r<g*1.12||r<b*1.18){
-    if(t-hold>600){samples=[];el('progress').value=0;say(g<9?'חשוך מדי. נסה להשאיר מקום לאור ליד האצבע.':g>240||clip>300?'האור חזק מדי או שהאצבע לא במרכז. הזז אותה מעט.':torch?'כסה בעדינות את העדשה האחורית שפעילה ואל תזוז.':'כסה את העדשה האחורית שפעילה. אם חשוך, נסה ליד מקור אור.')}
+   if(r<33||(clip>400&&redClip>400)||r<g*1.07||r<b*1.12){
+    if(t-hold>1100){samples=[];el('progress').value=0;say(g<9?'חשוך מדי. נסה להשאיר מקום לאור ליד האצבע.':g>240||clip>300?'האור חזק מדי או שהאצבע לא במרכז. הזז אותה מעט.':torch?'כסה בעדינות את העדשה האחורית שפעילה ואל תזוז.':'כסה את העדשה האחורית שפעילה. אם חשוך, נסה ליד מקור אור.')}
    }else{
-    if(t-hold>600)samples=[];hold=t;
-    samples.push([t,g]);const dur=t-samples[0][0];
+    if(t-hold>1100)samples=[];hold=t;hadCover=true;
+    samples.push([t,clip>400?0:g,redClip>400?0:r]);while(t-samples[0][0]>20000)samples.shift();const dur=t-samples[0][0];
     el('progress').value=Math.min(100,Math.round(dur/190));
-    say('מודד. החזק את האצבע והטלפון בלי לזוז.');
-    if(dur>=19000){
-     const mid=samples[0][0]+dur/2, a=bpm(samples.filter(v=>v[0]<=mid)), b=bpm(samples.filter(v=>v[0]>mid)), c=bpm(samples);
-     if(a===null||b===null||c===null||Math.abs(a-b)>6||Math.abs(c-(a+b)/2)>5){
-      el('progress').value=0;finish('לא הצלחנו למדוד קריאה יציבה. אפשר לנסות שוב.');return;
-     }
-     el('result').textContent=Math.round((a+b+2*c)/4);el('progress').value=100;finish('המדידה הסתיימה והמצלמה כובתה.');return;
+    say(dur>=18300?'מחפש קריאה יציבה. החזק את האצבע בעדינות בלי ללחוץ.':'מודד. החזק את האצבע והטלפון בלי לזוז.');
+    if(dur>=18300&&t-attempt>=900){
+     attempt=t;const n=estimate(samples);
+     if(n!==null){el('result').textContent=n;el('progress').value=100;finish('המדידה הסתיימה והמצלמה כובתה.');return;}
     }
    }
   }catch{finish('לא הצלחנו לקרוא מהמצלמה. נסה שוב בספארי.');return}
  }
  if(performance.now()-lastFrame>8000){el('progress').value=0;finish('המצלמה נפתחה אבל לא מתקבלת תמונה. סגור את הדף ופתח אותו ישירות בספארי.');return}
- if(performance.now()-began>48000){el('progress').value=0;finish('לא הצלחנו למדוד קריאה יציבה. אפשר לנסות שוב.');return}
- timer=setTimeout(()=>frame(id),34);
+ if(performance.now()-began>48000){el('progress').value=0;finish(hadCover?'התמונה התקבלה, אבל לא זוהתה פעימה בצורה אמינה. נסה ליד אור חזק ובלי ללחוץ על העדשה.':'לא זוהתה אצבע על העדשה הפעילה. בדוק איזו מצלמה פועלת בתצוגה.');return}
+ if(video.requestVideoFrameCallback){frameHandle=video.requestVideoFrameCallback(()=>{clearTimeout(timer);frameHandle=null;frame(id,true)});timer=setTimeout(()=>{if(frameHandle!==null){video.cancelVideoFrameCallback?.(frameHandle);frameHandle=null}frame(id)},600)}else timer=setTimeout(()=>frame(id),34);
 }
 el('start').addEventListener('click',async ()=>{
  el('result').textContent='—';el('progress').value=0;
@@ -68,7 +76,7 @@ el('start').addEventListener('click',async ()=>{
   track.addEventListener('ended',()=>{if(id===token){el('progress').value=0;finish('המצלמה נותקה. אפשר לנסות שוב.')}});
   video.hidden=false;video.muted=true;video.playsInline=true;video.srcObject=got;await video.play();
   if(id!==token)return;
-  clearTimeout(timeout);began=performance.now();lastFrame=began;hold=0;last=-1;samples=[];say('כסה בעדינות את העדשה האחורית.');frame(id);
+  clearTimeout(timeout);began=performance.now();lastFrame=began;hold=0;last=-1;attempt=0;hadCover=false;samples=[];say('כסה בעדינות את העדשה האחורית.');frame(id);
  }catch(e){if(id===token)finish(e.name==='NotAllowedError'?'לא ניתנה גישה למצלמה. פתח בספארי ואשר מצלמה בהגדרות האתר.':e.name==='NotReadableError'?'המצלמה לא זמינה כרגע. סגור אפליקציות שמשתמשות בה ונסה שוב.':'לא הצלחנו לפתוח את המצלמה. נסה לפתוח את הדף ישירות בספארי.')}
 });
 el('stop').addEventListener('click',()=>{el('progress').value=0;finish('המדידה נעצרה והמצלמה כובתה.')});
