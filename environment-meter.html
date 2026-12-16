@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מד סביבה חי | חדשות של המדינה</title>
+<style>
+:root{color-scheme:dark;--bg:#090f20;--panel:#121d33;--text:#eef5ff;--muted:#b5c3da;--accent:#81e3fd}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2c51,var(--bg) 35rem);color:var(--text);font:1rem/1.6 system-ui,sans-serif}main{width:min(94%,46rem);margin:1.5rem auto 2rem}a{color:var(--accent)}h1{margin:.5rem 0 0;font-size:clamp(2rem,7vw,3.5rem);line-height:1.1}p{color:var(--muted);margin:.7rem 0}.panel{margin-top:1.1rem;padding:clamp(.8rem,3vw,1.5rem);border:1px solid #334567;border-radius:1.25rem;background:var(--panel)}.row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}button{font:inherit;font-weight:750;cursor:pointer;padding:.55rem 1rem;min-height:2.75rem;border:0;border-radius:.7rem;color:#071622;background:var(--accent)}button:disabled{opacity:.58;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}h2{font-size:1.15rem;margin:.75rem 0 .4rem}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}dl div{background:#0a1428;padding:.55rem .7rem;border-radius:.65rem}dt{color:var(--muted);font-size:.9rem}dd{margin:0;font-size:1.35rem;font-variant-numeric:tabular-nums}canvas{display:block;width:100%;height:clamp(7rem,25vw,10rem);background:#0a1428;border-radius:.65rem}.fine{font-size:.88rem}.status{min-height:1.7em;margin:.5rem 0;color:var(--text)}
+</style></head>
+<body><main>
+<a href="./">חזרה לחדשות של המדינה</a>
+<h1>מד סביבה חי</h1>
+<p>מדידת קול ותנועה בזמן אמת. המיקרופון מודד קול, והג׳יירוסקופ מודד סיבוב של הטלפון עצמו. המדדים לא מזהים נוכחות בחדר.</p>
+<section class="panel" aria-labelledby="audio-title">
+<h2 id="audio-title">מיקרופון</h2>
+<div class="row"><button type="button" id="start">הפעל מדידה</button><button type="button" id="stop" disabled>עצור</button></div>
+<p class="status" id="status" role="status">המד כבוי.</p>
+<dl><div><dt>עוצמה יחסית</dt><dd><bdi id="level">—</bdi></dd></div><div><dt>שיא מאז ההפעלה</dt><dd><bdi id="peak">—</bdi></dd></div></dl>
+<canvas id="scope" aria-hidden="true"></canvas>
+<p class="fine">העוצמה מוצגת ביחס לקלט המרבי של המכשיר (dBFS), לא בדציבלים מכוילים של רעש בחדר. אין הקלטה, שמירה או שליחה של קול. נדרשת הרשאת מיקרופון.</p>
+</section>
+<section class="panel" aria-labelledby="motion-title">
+<h2 id="motion-title">תנועה</h2>
+<div class="row"><button type="button" id="motion-start">הפעל מד תנועה</button><button type="button" id="motion-stop" disabled>עצור</button></div>
+<p class="status" id="motion-status" role="status">מד התנועה כבוי.</p>
+<dl><div><dt>מהירות סיבוב</dt><dd><bdi id="rotation">—</bdi></dd></div><div><dt>שיא מאז ההפעלה</dt><dd><bdi id="rotation-peak">—</bdi></dd></div></dl>
+<p class="fine">סובב מעט את הטלפון כדי לראות את המד מגיב. הערך במעלות לשנייה. אין שמירה או שליחה של נתוני תנועה.</p>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const start=$('start'),stop=$('stop'),status=$('status'),level=$('level'),peak=$('peak'),canvas=$('scope');
+const pen=canvas.getContext('2d');
+let ctx,stream,analyser,source,raf,seq=0,max=-Infinity,last=-Infinity;
+function db(samples){
+  let energy=0;
+  for(const x of samples) energy+=x*x;
+  return 20*Math.log10(Math.sqrt(energy/samples.length));
+}
+function label(n){return n < -90 ? '<−90 dBFS' : Math.min(0,Math.round(n))+' dBFS';}
+function draw(samples){
+  if(!pen)return;
+  const dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
+  if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
+  pen.clearRect(0,0,w,h);
+  pen.strokeStyle='#334567';pen.beginPath();pen.moveTo(0,h/2);pen.lineTo(w,h/2);pen.stroke();
+  if(!samples)return;
+  const stride=Math.max(1,Math.ceil(samples.length/w));pen.strokeStyle='#81e3fd';pen.lineWidth=2*dpr;pen.beginPath();
+  for(let i=0;i<samples.length;i+=stride){const x=i*w/(samples.length-1),y=h*(.5-.48*Math.max(-1,Math.min(1,samples[i])));if(i===0)pen.moveTo(x,y);else pen.lineTo(x,y);}
+  pen.stroke();
+}
+function off(message='המד כבוי.'){
+  ++seq;cancelAnimationFrame(raf);
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  if(source)source.disconnect();
+  if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+  stream=ctx=source=analyser=null;
+  start.disabled=false;stop.disabled=true;status.textContent=message;
+  level.textContent=peak.textContent='—';draw();
+}
+async function on(){
+  if(start.disabled)return;
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio||!navigator.mediaDevices?.getUserMedia){status.textContent='המיקרופון לא זמין כאן. נסה לפתוח את הקישור ישירות ב־Safari או Chrome.';return;}
+  const run=++seq;start.disabled=true;stop.disabled=false;status.textContent='ממתין לאישור מיקרופון…';
+  try{
+    ctx=new Audio();const active=ctx;
+    const ready=active.resume();ready.catch(()=>{});
+    const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if(run!==seq){mic.getTracks().forEach(t=>t.stop());return;}
+    stream=mic;
+    await ready;
+    if(run!==seq)return;
+    source=active.createMediaStreamSource(mic);analyser=active.createAnalyser();analyser.fftSize=2048;source.connect(analyser);
+    const samples=new Float32Array(analyser.fftSize);max=last=-Infinity;
+    mic.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(run===seq)off('הגישה למיקרופון הופסקה.');}));
+    status.textContent='מדידה פעילה.';
+    function tick(time){
+      if(run!==seq)return;
+      analyser.getFloatTimeDomainData(samples);const n=db(samples);max=Math.max(max,n);draw(samples);
+      if(time-last>=150){last=time;level.textContent=label(n);peak.textContent=label(max);}
+      raf=requestAnimationFrame(tick);
+    }
+    raf=requestAnimationFrame(tick);
+  }catch(e){if(run===seq)off(e.name==='NotAllowedError'?'לא ניתנה הרשאת מיקרופון. אפשר לאשר בהגדרות הדפדפן ולנסות שוב.':'לא ניתן להפעיל את המיקרופון בדפדפן הזה.');}
+}
+start.addEventListener('click',on);stop.addEventListener('click',()=>off());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&start.disabled)off('המד נעצר כשעזבת את העמוד.');});
+window.addEventListener('pagehide',()=>{if(start.disabled)off();});draw();
+
+const ms=$('motion-start'),mt=$('motion-stop'),msg=$('motion-status'),rotation=$('rotation'),rotationPeak=$('rotation-peak');
+let motionSeq=0,motionTimer,motionMax=0,motionLast=-Infinity;
+function motionValue(rate){const v=[rate?.alpha,rate?.beta,rate?.gamma];return v.every(Number.isFinite)?Math.hypot(...v):null;}
+function motionTick(e){
+ const speed=motionValue(e.rotationRate);if(speed===null)return;
+ if(motionTimer){clearTimeout(motionTimer);motionTimer=null;msg.textContent='מדידת תנועה פעילה.';}
+ motionMax=Math.max(motionMax,speed);
+ const now=performance.now();if(now-motionLast<150)return;motionLast=now;
+ rotation.textContent=speed.toFixed(1)+' °/s';rotationPeak.textContent=motionMax.toFixed(1)+' °/s';
+}
+function motionOff(message='מד התנועה כבוי.'){
+ ++motionSeq;window.removeEventListener('devicemotion',motionTick);clearTimeout(motionTimer);motionTimer=null;
+ ms.disabled=false;mt.disabled=true;msg.textContent=message;rotation.textContent=rotationPeak.textContent='—';
+}
+async function motionOn(){
+ if(ms.disabled)return;
+ const E=window.DeviceMotionEvent;
+ if(!E){msg.textContent='הדפדפן הזה לא מספק נתוני תנועה.';return;}
+ ms.disabled=true;mt.disabled=false;const run=++motionSeq;
+ try{
+  if(typeof E.requestPermission==='function'){
+   msg.textContent='ממתין לאישור גישה לחיישני תנועה…';
+   const permission=await E.requestPermission();if(run!==motionSeq)return;
+   if(permission!=='granted'){motionOff('לא ניתנה הרשאה לחיישני תנועה.');return;}
+  }
+  if(run!==motionSeq)return;
+  motionMax=0;motionLast=-Infinity;msg.textContent='ממתין לנתוני תנועה מהטלפון…';
+  motionTimer=setTimeout(()=>motionOff('לא התקבלו נתוני ג׳יירוסקופ. נסה לפתוח ישירות בדפדפן בטלפון.'),4000);
+  window.addEventListener('devicemotion',motionTick);
+ }catch{if(run===motionSeq)motionOff('לא ניתן להפעיל את חיישני התנועה בדפדפן הזה.');}
+}
+ms.addEventListener('click',motionOn);mt.addEventListener('click',()=>motionOff());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ms.disabled)motionOff();});
+window.addEventListener('pagehide',()=>{if(ms.disabled)motionOff();});
+</script></body></html>
